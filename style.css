@@ -115,7 +115,6 @@ body { margin: 0; background: #fff; }
 }
 .section-pad { padding: 60px 20px; }
 .testimonial-section { background: var(--sky); }
-.testimonial-disclosure { max-width: 650px; margin: 16px auto 28px; color: #405b78; font-size: .875rem; line-height: 1.7; text-align: center; }
 .testimonial-grid { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
 .testimonial-grid::-webkit-scrollbar { display: none; }
 .testimonial-grid.is-dragging { cursor: grabbing; user-select: none; scroll-snap-type: none; }

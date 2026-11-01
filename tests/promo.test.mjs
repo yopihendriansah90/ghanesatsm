@@ -25,9 +25,9 @@ test('new period, details and inclusions reach HTML, FAQ and WhatsApp', () => {
   Object.assign(d.packages[0], { name: 'Baru & Hemat', title: 'Judul lama 8 jam', description: 'Deskripsi lama', price: 1250000, duration: 9, registrationIncluded: false, simIncluded: true });
   const blocks = renderBlocks(d), html = renderPage(source, d);
   assert.equal(rupiah(1250000), 'Rp1.250.000');
-  assert.match(blocks.SECTION, /9 Jam Kursus Mengemudi \+ Pembuatan SIM A/);
+  assert.match(blocks.SECTION, /9 Pertemuan Kursus Mengemudi \+ Pembuatan SIM A/);
   assert.doesNotMatch(blocks.SECTION, /Judul lama|Deskripsi lama/);
-  assert.match(blocks.FAQ, /Baru &amp; Hemat: 9 jam/);
+  assert.match(blocks.FAQ, /Baru &amp; Hemat: 9 pertemuan/);
   assert.match(blocks.FAQ, /Tidak termasuk biaya pendaftaran/);
   assert.match(blocks.FAQ, /Termasuk pembuatan SIM A/);
   assert.match(decodeURIComponent(blocks.SECTION), /Rp1.250.000/);
@@ -84,7 +84,7 @@ test('build only publishes explicit public assets and static HTML', async t=>{
   await build(root);
   assert.deepEqual((await readdir(join(root,'dist'))).sort(),[...PUBLIC_FILES].sort());
   const html=await readFile(join(root,'dist/index.html'),'utf8');
-  assert.match(html,/Rp1\.150\.000/); assert.match(html,/data-icon="close"/); assert.match(html,/wa\.me/);
+  assert.match(html,/Rp1\.100\.000/); assert.match(html,/data-icon="close"/); assert.match(html,/wa\.me/);
 });
 test('local API restricts writes and data persists after restart', async t=>{
   const root=await fixture(t);

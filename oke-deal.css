@@ -105,3 +105,6 @@
   .oke-section .cta img { width: 21px; height: 21px; }
   .oke-section .cta .arrow { width: 19px; }
 }
+
+/* Jarak atas konten hero setelah badge promo dihapus. */
+.oke-section .oke-hero { padding-top: 25px; }

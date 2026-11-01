@@ -4,7 +4,7 @@ const icon = (name, cls = '') => `<img class="${cls}" src="${name === 'whatsapp'
 export function referenceCard(p, data, href) {
   const name = p.name === 'OK Deal' ? 'Oke Deal' : p.name;
   const title = p.duration === 10 && p.unit === 'jam' && p.simIncluded ? '10 Jam Kursus + SIM A' : p.title;
-  const registration = p.registrationIncluded ? 'Biaya pendaftaran termasuk' : 'Biaya pendaftaran terpisah';
+  const registration = p.registrationIncluded ? 'Termasuk biaya pendaftaran' : 'Biaya pendaftaran terpisah';
   const sim = p.simIncluded ? 'Termasuk pembuatan SIM A' : 'Tidak termasuk pembuatan SIM A';
   const benefits = p.simIncluded
     ? [`${p.duration} ${p.unit} latihan`, registration, sim, 'Jadwal latihan fleksibel']
@@ -25,8 +25,7 @@ export function referenceSection(d, cards) {
     : `${new Intl.DateTimeFormat('id-ID', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(d.startDate))} – ${new Intl.DateTimeFormat('id-ID', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(d.endDate))}`;
   return `<section id="program" class="oke-section" aria-label="Promo kursus mengemudi ${escape(d.period)}">
 <div class="editable-view"><header class="oke-hero">
-<div class="promo">${icon('calendar')}PROMO ${escape(d.period.toLocaleUpperCase('id-ID'))}</div>
-<h1>OKE DEAL</h1><h2>${escape(month)} saatnya <span>pegang setir.</span></h2>
+<h1>${escape((d.packages.find(p => p.featured)?.name || 'Oke Deal').toLocaleUpperCase('id-ID'))}</h1><h2>${escape(month)} saatnya <span>pegang setir.</span></h2>
 <p class="intro">Pilihan kursus manual &amp; matic dengan biaya pendaftaran<br class="desktop-break"> sudah termasuk.</p>
 <p class="date">${icon('calendar')}<strong>${escape(date)}</strong></p></header>
 <div class="plans">${cards}</div><p class="footnote">Konsultasikan jadwal dan ketersediaan promo dengan admin.</p>
