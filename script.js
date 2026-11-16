@@ -24,6 +24,14 @@ if (registrationLinks.length) {
       <input id="participant-name" name="name" autocomplete="name" maxlength="100" placeholder="Nama lengkap peserta" required>
       </div>
       <div class="registration-field">
+      <label for="participant-birthplace">Tempat lahir <span aria-hidden="true">*</span></label>
+      <input id="participant-birthplace" name="birthplace" maxlength="100" placeholder="Tempat lahir peserta" required>
+      </div>
+      <div class="registration-field">
+      <label for="participant-birthdate">Tanggal lahir <span aria-hidden="true">*</span></label>
+      <input id="participant-birthdate" name="birthdate" type="date" required>
+      </div>
+      <div class="registration-field">
       <label for="participant-gender">Jenis kelamin <span aria-hidden="true">*</span></label>
       <select id="participant-gender" name="gender" required>
         <option value="">Pilih jenis kelamin</option>
@@ -33,6 +41,17 @@ if (registrationLinks.length) {
       <div class="registration-field registration-field-wide">
       <label for="participant-address">Alamat lengkap <span aria-hidden="true">*</span></label>
       <textarea id="participant-address" name="address" autocomplete="street-address" rows="3" maxlength="500" placeholder="Alamat lengkap peserta" required></textarea>
+      </div>
+      <div class="registration-field">
+      <label for="participant-job">Pekerjaan <span aria-hidden="true">*</span></label>
+      <input id="participant-job" name="job" maxlength="100" placeholder="Pekerjaan peserta" required>
+      </div>
+      <div class="registration-field">
+      <label for="participant-transmission">Transmisi <span aria-hidden="true">*</span></label>
+      <select id="participant-transmission" name="transmission" required>
+        <option value="">Pilih transmisi</option>
+        <option>Manual</option><option>Matic</option><option>Mix (Manual &amp; Matic)</option>
+      </select>
       </div>
       </div>
       <div class="registration-actions">
@@ -62,6 +81,7 @@ if (registrationLinks.length) {
     });
   });
   dialog.querySelector('.registration-close').addEventListener('click', () => dialog.close());
+  form.elements.namedItem('birthdate').max = new Date().toISOString().slice(0, 10);
   dialog.addEventListener('click', (event) => {
     const rect = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
@@ -69,18 +89,27 @@ if (registrationLinks.length) {
   dialog.addEventListener('close', () => selectedLink?.focus());
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    for (const field of [form.elements.namedItem('name'), form.elements.namedItem('address')]) {
+    for (const field of form.querySelectorAll('input:not([type="date"]), textarea:not([readonly])')) {
       field.value = field.value.trim();
     }
     if (!form.reportValidity() || !selectedLink) return;
     const destination = new URL(selectedLink.href);
     const details = destination.searchParams.get('text');
+    const birthdate = form.elements.namedItem('birthdate').value;
+    const birthdateText = birthdate ? new Date(`${birthdate}T00:00:00`).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
+    const participantFields = [
+      ['Nama', form.elements.namedItem('name').value],
+      ['Tempat, tgl lahir', `${form.elements.namedItem('birthplace').value}, ${birthdateText}`],
+      ['Jenis kelamin', form.elements.namedItem('gender').value],
+      ['Pekerjaan', form.elements.namedItem('job').value],
+      ['Alamat', form.elements.namedItem('address').value],
+      ['Transmisi', form.elements.namedItem('transmission').value]
+    ];
     const message = [
       'Halo Ghanesa, saya ingin mendaftar kursus mengemudi.', '',
       '*DATA PESERTA*',
-      `Nama: ${form.elements.namedItem('name').value}`,
-      `Jenis kelamin: ${form.elements.namedItem('gender').value}`,
-      `Alamat: ${form.elements.namedItem('address').value}`, '',
+      ...participantFields.map(([label, value]) => `${label}: ${value}`),
+      '',
       '*PAKET YANG DIPILIH*', packageInput.value,
       details ? `Detail paket: ${details.replace(/^Halo Ghanesa,\s*/i, '')}` : '', '',
       'Mohon informasi jadwal dan langkah pendaftaran selanjutnya. Terima kasih.'
