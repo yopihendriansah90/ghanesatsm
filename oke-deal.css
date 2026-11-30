@@ -108,3 +108,217 @@
 
 /* Jarak atas konten hero setelah badge promo dihapus. */
 .oke-section .oke-hero { padding-top: 25px; }
+
+.nataru-promo .editable-view {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 66.67cqw;
+  padding: 9cqw clamp(20px, calc(17cqw - 50px), 13.7cqw) 7cqw;
+  background: #042655 url('promo/background-natal-tahun-baru.svg') center top / cover no-repeat;
+}
+
+.nataru-promo .oke-hero {
+  height: auto;
+  max-width: 51%;
+  margin-inline-start: clamp(18px, 2.7cqw, 40px);
+  padding: 0 0 clamp(28px, 3cqw, 52px);
+}
+
+.nataru-promo .seasonal-heading {
+  max-width: none;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(30px, 4.15cqw, 74px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.nataru-promo .seasonal-date {
+  margin: .55rem 0 0;
+  font: 700 clamp(16px, 1.9cqw, 31px) Georgia, 'Times New Roman', serif;
+  letter-spacing: .02em;
+}
+
+.nataru-promo .plan {
+  --ticket-edge: #cbd8e7;
+  --ticket-inset: clamp(16px, 2.25cqw, 36px);
+  --ticket-surface: #fff8ed;
+  --ticket-accent: #b57b29;
+  --notch: 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  mask: none;
+}
+
+.nataru-promo .recommended {
+  --ticket-edge: #efc86c;
+  --ticket-accent: #f2c66b;
+}
+.nataru-promo .recommended::before,
+.nataru-promo .recommended::after { content: none; }
+
+.nataru-promo .ticket-summary,
+.nataru-promo .ticket-details {
+  padding-inline: var(--ticket-inset);
+  border: 1px solid var(--ticket-edge);
+  background: var(--ticket-surface);
+  mask-image:
+    radial-gradient(circle at left var(--perforation-edge), transparent var(--notch), #000 calc(var(--notch) + .5px)),
+    radial-gradient(circle at right var(--perforation-edge), transparent var(--notch), #000 calc(var(--notch) + .5px));
+  mask-composite: intersect;
+}
+
+.nataru-promo .ticket-summary {
+  --perforation-edge: bottom;
+  position: relative;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  padding-block: clamp(45px, 3.65cqw, 65px) clamp(18px, 2.1cqw, 32px);
+}
+
+.nataru-promo .recommended .ticket-summary {
+  border-width: 2px 2px 0;
+  background: #062755;
+  color: #fff9e9;
+}
+
+.nataru-promo .ticket-details {
+  --perforation-edge: top;
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  padding-block: clamp(22px, 1.8cqw, 28px) clamp(16px, 1.8cqw, 30px);
+}
+
+.nataru-promo .ticket-details::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--ticket-inset) auto;
+  border-top: 1px dashed #58749a;
+}
+
+.nataru-promo .recommend-label {
+  z-index: 1;
+  inset: 10px var(--ticket-inset) auto auto;
+  border: 1px solid #dfb348;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #ffe5a1;
+  color: #03245b;
+  font: 700 clamp(12px, 1.1cqw, 17px) Georgia, 'Times New Roman', serif;
+  letter-spacing: 0;
+}
+
+.nataru-promo .plan .plan-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(8px, .95cqw, 16px);
+  margin: 0;
+}
+.nataru-promo .car-icon + div {
+  padding-inline-start: clamp(8px, .95cqw, 16px);
+  border-inline-start: 1px solid currentColor;
+}
+.nataru-promo .car-icon {
+  display: grid;
+  width: clamp(38px, 4.3cqw, 64px);
+  height: clamp(38px, 4.3cqw, 64px);
+  place-items: center;
+  border: 1px solid #ded5bc;
+  border-radius: 10px;
+  background: #fff0d4;
+}
+.nataru-promo .car-icon img {
+  width: clamp(22px, 2.8cqw, 42px);
+  height: auto;
+}
+.nataru-promo h3 { font-size: clamp(17px, 2.15cqw, 36px); overflow-wrap: anywhere; }
+.nataru-promo .chips { flex-wrap: wrap; gap: 5px; }
+.nataru-promo .chips span { border-color: #52739c; background: transparent; color: #153e72; }
+.nataru-promo .recommended .chips span {
+  border-color: #b7cbe4;
+  color: #fff9e9;
+}
+.nataru-promo .ticket-offer { text-align: center; }
+.nataru-promo .ticket-ornament {
+  width: clamp(25px, 4.1cqw, 67px);
+  height: auto;
+}
+.nataru-promo .recommended .ticket-ornament { width: clamp(28px, 5.1cqw, 78px); }
+.nataru-promo .ticket-divider {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: clamp(12px, 1.4cqw, 22px) 0 6px;
+}
+.nataru-promo .ticket-divider::before,
+.nataru-promo .ticket-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ticket-accent);
+}
+.nataru-promo .ticket-divider span {
+  width: 14px;
+  height: 14px;
+  background: var(--ticket-accent);
+  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+}
+.nataru-promo .price {
+  margin: 0;
+  font-size: clamp(27px, 3.35cqw, 58px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.nataru-promo .ticket-duration {
+  margin: 4px 0 0;
+  color: #334e73;
+  font-size: clamp(13px, 1.25cqw, 19px);
+  font-weight: 700;
+}
+.nataru-promo .recommended .price { color: #fff9e9; }
+.nataru-promo .recommended .ticket-duration { color: #fff1d4; }
+.nataru-promo .chips span { font-size: clamp(11px, 1.05cqw, 17px); }
+.nataru-promo li { font-size: clamp(13px, 1.2cqw, 21px); }
+.nataru-promo li:not(.excluded)::before {
+  background: #03245b;
+  clip-path: polygon(9% 51%, 20% 40%, 40% 60%, 81% 19%, 92% 30%, 40% 82%);
+}
+.nataru-promo .cta {
+  justify-content: center;
+  min-height: clamp(46px, 4.35cqw, 64px);
+  margin-top: auto;
+  background: transparent;
+}
+.nataru-promo .recommended .cta { border-color: #efbb4d; background: #ffd06c; }
+.nataru-promo .cta img { width: clamp(20px, 1.75cqw, 30px); height: auto; }
+
+@media (min-width: 641px) {
+  .nataru-promo .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+  .nataru-promo .plan {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .nataru-promo .editable-view {
+    min-height: 0;
+    padding: calc(63cqw + 24px) 20px 28px;
+    background-image:
+      linear-gradient(to bottom, transparent 89%, #042655),
+      url('promo/background-natal-tahun-baru.svg');
+    background-size: 100% 66.67cqw;
+    background-position: center 24px;
+  }
+
+  .nataru-promo .oke-hero { max-width: none; margin-inline-start: 0; }
+  .nataru-promo .seasonal-heading { font-size: clamp(30px, 8cqw, 48px); }
+}

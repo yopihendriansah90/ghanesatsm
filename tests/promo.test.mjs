@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, writeFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { ROOT, PUBLIC_FILES, loadData, renderPage, renderBlocks, savePromo, recover, rupiah, validate } from '../tools/promo.mjs';
 import { build } from '../tools/build.mjs';
 import { startServer } from '../tools/server.mjs';
@@ -40,7 +40,7 @@ test('new period, details and inclusions reach HTML, FAQ and WhatsApp', () => {
 test('inactive promo hides old offer details across generated blocks', () => {
   const d = fresh(); d.active = false;
   const blocks = renderBlocks(d);
-  for (const block of Object.values(blocks)) assert.doesNotMatch(block, /Oktober|Crazy Deal|Rp1\.150\.000|promo-card/);
+  for (const block of Object.values(blocks)) assert.doesNotMatch(block, /Crazy Deal|Nataru Package|1\.150\.000|nataru-promo/);
   assert.match(blocks.SECTION, /id="program"/);
   assert.match(blocks.SECTION, /belum ada promo aktif/);
   assert.match(blocks.HERO, /Konsultasi Kursus via WhatsApp/);
@@ -78,13 +78,29 @@ test('interrupted transaction restores both files', async t => {
 });
 test('build only publishes explicit public assets and static HTML', async t=>{
   const root=await fixture(t);
-  for (const file of PUBLIC_FILES.filter(f=>f!=='index.html')) await writeFile(join(root,file),await readFile(join(ROOT,file)));
-  await mkdir(join(root,'dist'));
+  for (const file of PUBLIC_FILES.filter(f=>f!=='index.html')) {
+    const destination = join(root,file);
+    await mkdir(dirname(destination), { recursive: true });
+    await writeFile(destination,await readFile(join(ROOT,file)));
+  }
+  await mkdir(join(root,'dist','promo'), { recursive: true });
   await writeFile(join(root,'dist/private.json'),'must not publish');
+  await writeFile(join(root,'dist/promo/private.json'),'must not publish');
   await build(root);
-  assert.deepEqual((await readdir(join(root,'dist'))).sort(),[...PUBLIC_FILES].sort());
+  const paths = await readdir(join(root,'dist'), { recursive: true, withFileTypes: true });
+  const files = paths.filter(entry => entry.isFile()).map(entry =>
+    entry.parentPath === join(root,'dist','promo') ? `promo/${entry.name}` : entry.name);
+  assert.deepEqual(files.sort(),[...PUBLIC_FILES].sort());
   const html=await readFile(join(root,'dist/index.html'),'utf8');
-  assert.match(html,/Rp1\.100\.000/); assert.match(html,/data-icon="close"/); assert.match(html,/wa\.me/);
+  assert.match(html,/Rp\. 1\.150\.000/); assert.match(html,/data-icon="close"/); assert.match(html,/wa\.me/);
+  assert.match(html,/nataru-promo[\s\S]+<h3>Crazy Deal<\/h3>[\s\S]+8× pertemuan[\s\S]+<h3>Nataru Package<\/h3>[\s\S]+Rp\. 2\.200\.000[\s\S]+10× pertemuan[\s\S]+Termasuk pembuatan SIM A/);
+  assert.equal([...html.matchAll(/src="promo\/nataru-car\.svg"/g)].length, 2);
+  assert.equal([...html.matchAll(/src="promo\/nataru-ornament\.svg"/g)].length, 2);
+  assert.match(html, /<p class="seasonal-date">1–31 Desember 2026<\/p>/);
+  assert.match(html, /<p class="ticket-duration">8× pertemuan latihan<\/p>\s*<\/div>\s*<\/div>\s*<div class="ticket-details">\s*<ul>/);
+  assert.equal([...html.matchAll(/src="oke-icon-whatsapp\.svg" alt=""><span>Daftar Sekarang<\/span>/g)].length, 2);
+  const messages = [...html.matchAll(/wa\.me\/\d+\?text=([^"]+)/g)].map(match => decodeURIComponent(match[1]));
+  assert.ok(messages.some(message => message.includes('promo Nataru Package periode Desember 2026: 10 pertemuan')));
 });
 test('local API restricts writes and data persists after restart', async t=>{
   const root=await fixture(t);
@@ -111,6 +127,9 @@ test('website root and dashboard paths stay separate; old website links redirect
   await mkdir(join(root,'tools'));
   await writeFile(join(root,'tools/promo-content.mjs'),await readFile(join(ROOT,'tools/promo-content.mjs')));
   for(const name of ['style.css','script.js','logoganesa.png']) await writeFile(join(root,name),await readFile(join(ROOT,name)));
+  const background = 'promo/background-natal-tahun-baru.svg';
+  await mkdir(join(root,'promo'));
+  await writeFile(join(root,background),await readFile(join(ROOT,background)));
   const server=await startServer({root,port:0}); t.after(()=>server.close());
   const url=`http://127.0.0.1:${server.address().port}`;
   const website=await (await fetch(url+'/')).text();
@@ -120,14 +139,19 @@ test('website root and dashboard paths stay separate; old website links redirect
     assert.match(html,/id="promo-form"/);assert.match(html,/src="\/dashboard\/dashboard.js"/);
   }
   for(const path of ['/style.css','/script.js','/logoganesa.png','/dashboard/dashboard.js','/dashboard/dashboard.css','/dashboard/promo-content.mjs']) assert.equal((await fetch(url+path)).status,200);
+  const image = await fetch(`${url}/${background}`);
+  assert.equal(image.status,200);
+  assert.equal(image.headers.get('content-type'),'image/svg+xml');
   for(const path of ['/data/promo.json','/tools/server.mjs','/.promo-backups/pending.json','/dashboard/unknown']) assert.equal((await fetch(url+path)).status,404);
   const redirect=await fetch(url+'/website/',{redirect:'manual'});assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),'/');
 });
 test('all derived copy follows facts across duration, SIM, registration and transmission combinations',()=>{
   for(const unit of ['jam','pertemuan']) for(const simIncluded of [true,false]) for(const registrationIncluded of [true,false]) for(const transmissions of [['manual'],['matic'],['manual','matic']]) {
     const d=fresh();Object.assign(d.packages[0],{duration:9,unit,simIncluded,registrationIncluded,transmissions,name:'Paket <A> & "B"',title:'Judul basi',description:'Deskripsi basi',label:'Label basi',buttonText:'Tombol basi',note:'Catatan basi'});
+    Object.assign(d,{startDate:'2027-01-01',endDate:'2027-01-31'});
     Object.assign(d,{period:'Periode basi',title:'Section basi',intro:'Pengantar basi'});
     const copy=promoCopy(validate(d)), p=copy.packages[0], blocks=renderBlocks(d);
+    assert.doesNotMatch(blocks.SECTION,/nataru-promo/);
     assert.equal(p.title,`9 ${unit==='jam'?'Jam':'Pertemuan'} Kursus Mengemudi${simIncluded?' + Pembuatan SIM A':''}`);
     assert.ok(p.description.includes(simIncluded?'Termasuk pembuatan SIM A.':'Tidak termasuk pembuatan SIM A.'));
     assert.ok(p.description.includes(registrationIncluded?'Sudah termasuk biaya pendaftaran.':'Biaya pendaftaran terpisah.'));

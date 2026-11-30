@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { promoCopy, dateLabel } from './promo-content.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const PUBLIC_FILES = ["regular-packages.css","package-registration.png","package-people.png","package-steering.png","package-license.png","package-person.png","package-shield.png","package-calendar.png","package-gear.png","package-check.png","package-schedule.png","package-whatsapp.png","package-arrow.png","oke-deal.css","oke-background.png","oke-icon-arrow.svg","oke-icon-calendar.svg","oke-icon-car.svg","oke-icon-check.svg","oke-icon-cross.svg","oke-icon-crown.svg","oke-icon-whatsapp.svg","oke-original.jpg", 'index.html', 'style.css', 'script.js', 'logoganesa.png', 'logoig.png', 'lowa.png', 'herbobackgroudn.png', 'manual.png', 'matick.png', 'alumni1.png', 'alumni2.png', 'alumni3.png', 'alumni4.png', 'alumni5.png'];
+export const PUBLIC_FILES = ["regular-packages.css","package-registration.png","package-people.png","package-steering.png","package-license.png","package-person.png","package-shield.png","package-calendar.png","package-gear.png","package-check.png","package-schedule.png","package-whatsapp.png","package-arrow.png","oke-deal.css","oke-background.png","oke-icon-arrow.svg","oke-icon-calendar.svg","oke-icon-car.svg","oke-icon-check.svg","oke-icon-cross.svg","oke-icon-crown.svg","oke-icon-whatsapp.svg","oke-original.jpg", 'index.html', 'style.css', 'script.js', 'logoganesa.png', 'logoig.png', 'lowa.png', 'herbobackgroudn.png', 'manual.png', 'matick.png', 'alumni1.png', 'alumni2.png', 'alumni3.png', 'alumni4.png', 'alumni5.png', 'promo/background-natal-tahun-baru.svg', 'promo/nataru-car.svg', 'promo/nataru-ornament.svg'];
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const rupiah = value => 'Rp' + new Intl.NumberFormat('id-ID').format(value);
 const phone = '6282116193939';
@@ -47,17 +47,18 @@ export function validate(input) {
 function features(p) {
   return [...p.features.map(value => [value, true]), [p.registrationIncluded ? 'Sudah termasuk biaya pendaftaran' : 'Tidak termasuk biaya pendaftaran', p.registrationIncluded], [p.simIncluded ? 'Termasuk pembuatan SIM A' : 'Tidak termasuk pembuatan SIM A', p.simIncluded]];
 }
-function card(p, data) {
+function card(p, data, seasonal) {
   const message = `Halo Ghanesa, saya tertarik promo ${p.name} periode ${data.period}: ${p.duration} ${p.unit}, pilihan ${p.transmissions.join(' atau ')}, ${rupiah(p.price)}. ${p.registrationIncluded ? 'Termasuk' : 'Tidak termasuk'} biaya pendaftaran. ${p.simIncluded ? 'Termasuk' : 'Tidak termasuk'} pembuatan SIM A. Berlaku ${dateText(data.startDate)} – ${dateText(data.endDate)}.`;
-  return referenceCard(p, data, wa(message));
+  return referenceCard(p, wa(message), seasonal);
 }
 export function renderBlocks(input) {
   const d = promoCopy(validate(input));
+  const seasonal = d.startDate.startsWith('2026-12-');
   const period = `${dateText(d.startDate)} – ${dateText(d.endDate)}`;
   const deadline = `Berlaku ${period}${d.quotaNote ? ' · ' + d.quotaNote : ''}.`;
   const heroMessage = d.active ? `Halo Ghanesa, saya ingin konsultasi promo ${d.period}.` : 'Halo Ghanesa, saya ingin konsultasi kursus mengemudi dan pilihan paket yang tersedia.';
   const hero = `<a href="${escapeHTML(wa(heroMessage))}" class="inline-flex items-center justify-center gap-2 rounded-full bg-yellow px-6 py-3.5 text-sm font-extrabold text-navy shadow-lg shadow-yellow/30 transition hover:-translate-y-0.5">${d.active ? 'Konsultasi Promo via WhatsApp' : 'Konsultasi Kursus via WhatsApp'}</a>`;
-  const section = d.active ? referenceSection(d, d.packages.map(p => card(p, d)).join('\n')) : `<section id="program" class="section-pad bg-white"><div class="section-wrap">
+  const section = d.active ? referenceSection(d, d.packages.map(p => card(p, d, seasonal)).join('\n'), seasonal) : `<section id="program" class="section-pad bg-white"><div class="section-wrap">
     <div class="section-heading"><p class="eyebrow">${d.active ? 'Promo Spesial ' + escapeHTML(d.period) : 'Informasi Promo'}</p><h2>${d.active ? escapeHTML(d.title) : 'Konsultasikan Pilihan Kursusmu'}</h2><p>${d.active ? escapeHTML(d.intro) : 'Saat ini belum ada promo aktif. Hubungi admin untuk pilihan paket dan informasi terbaru.'}</p>${d.active ? `<p class="promo-deadline">${escapeHTML(deadline)}</p>` : ''}</div>
     ${d.active ? `<div class="mt-9 grid gap-5 lg:grid-cols-2">${d.packages.map(p => card(p, d)).join('\n')}</div><p class="promo-note">${escapeHTML(deadline)}</p>` : `<div class="promo-inactive"><a class="regular-button" href="${wa(heroMessage)}">Konsultasi via WhatsApp</a><a href="#paket-reguler">Lihat Paket Reguler</a></div>`}
   </div></section>`;
