@@ -2,12 +2,22 @@
   "name": "ghanesa-promo-local",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
+    "css:build": "tailwindcss -i assets/tailwind.input.css -o tailwind.generated.css --minify",
+    "predev": "npm run css:build",
     "dev": "node tools/server.mjs",
+    "predashboard": "npm run css:build",
     "dashboard": "node tools/server.mjs",
     "generate": "node tools/build.mjs --generate-only",
+    "prebuild": "npm run css:build",
     "build": "node tools/build.mjs",
+    "pretest": "npm run css:build",
     "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
   }
 }

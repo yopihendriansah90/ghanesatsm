@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, writeFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { ROOT, PUBLIC_FILES, loadData, renderPage, renderBlocks, savePromo, recover, rupiah, validate } from '../tools/promo.mjs';
 import { build } from '../tools/build.mjs';
 import { startServer } from '../tools/server.mjs';
@@ -89,7 +89,7 @@ test('build only publishes explicit public assets and static HTML', async t=>{
   await build(root);
   const paths = await readdir(join(root,'dist'), { recursive: true, withFileTypes: true });
   const files = paths.filter(entry => entry.isFile()).map(entry =>
-    entry.parentPath === join(root,'dist','promo') ? `promo/${entry.name}` : entry.name);
+    relative(join(root,'dist'),join(entry.parentPath,entry.name)).split(sep).join('/'));
   assert.deepEqual(files.sort(),[...PUBLIC_FILES].sort());
   const html=await readFile(join(root,'dist/index.html'),'utf8');
   assert.match(html,/Rp\. 1\.150\.000/); assert.match(html,/data-icon="close"/); assert.match(html,/wa\.me/);
@@ -126,23 +126,34 @@ test('website root and dashboard paths stay separate; old website links redirect
   for(const name of ['index.html','dashboard.js','dashboard.css']) await writeFile(join(root,'dashboard',name),await readFile(join(ROOT,'dashboard',name)));
   await mkdir(join(root,'tools'));
   await writeFile(join(root,'tools/promo-content.mjs'),await readFile(join(ROOT,'tools/promo-content.mjs')));
-  for(const name of ['style.css','script.js','logoganesa.png']) await writeFile(join(root,name),await readFile(join(ROOT,name)));
+  for(const name of ['tailwind.generated.css','style.css','script.js']) await writeFile(join(root,name),await readFile(join(ROOT,name)));
   const background = 'promo/background-natal-tahun-baru.svg';
-  await mkdir(join(root,'promo'));
-  await writeFile(join(root,background),await readFile(join(ROOT,background)));
+  const hero = 'assets/hero-900.webp';
+  for(const name of [background,hero,'assets/icons.svg','assets/brand-logo.webp']) {
+    await mkdir(dirname(join(root,name)), { recursive: true });
+    await writeFile(join(root,name),await readFile(join(ROOT,name)));
+  }
   const server=await startServer({root,port:0}); t.after(()=>server.close());
   const url=`http://127.0.0.1:${server.address().port}`;
   const website=await (await fetch(url+'/')).text();
   assert.match(website,/id="beranda"/);assert.doesNotMatch(website,/id="promo-form"/);
+  assert.match(website,/href="tailwind\.generated\.css"/);
+  assert.doesNotMatch(website,/cdn\.tailwindcss\.com|Material\+Symbols/);
+  assert.match(website,/maps\/dir\/\?api=1&amp;destination=Kursus\+Mengemudi/);
   for(const path of ['/dashboard','/dashboard/']) {
     const html=await (await fetch(url+path)).text();
     assert.match(html,/id="promo-form"/);assert.match(html,/src="\/dashboard\/dashboard.js"/);
+    assert.match(html,/src="\/assets\/brand-logo\.webp"/);
   }
-  for(const path of ['/style.css','/script.js','/logoganesa.png','/dashboard/dashboard.js','/dashboard/dashboard.css','/dashboard/promo-content.mjs']) assert.equal((await fetch(url+path)).status,200);
+  for(const path of ['/style.css','/script.js','/assets/brand-logo.webp','/dashboard/dashboard.js','/dashboard/dashboard.css','/dashboard/promo-content.mjs']) assert.equal((await fetch(url+path)).status,200);
   const image = await fetch(`${url}/${background}`);
   assert.equal(image.status,200);
   assert.equal(image.headers.get('content-type'),'image/svg+xml');
-  for(const path of ['/data/promo.json','/tools/server.mjs','/.promo-backups/pending.json','/dashboard/unknown']) assert.equal((await fetch(url+path)).status,404);
+  const webp = await fetch(`${url}/${hero}`);
+  assert.equal(webp.status,200);
+  assert.equal(webp.headers.get('content-type'),'image/webp');
+  assert.match((await (await fetch(url+'/tailwind.generated.css')).text()),/\.hidden\{display:none\}/);
+  for(const path of ['/data/promo.json','/tools/server.mjs','/.promo-backups/pending.json','/dashboard/unknown','/manual.png','/matick.png','/oke-original.jpg','/assets/tailwind.input.css','/specs/landing-page-qa/spec.md']) assert.equal((await fetch(url+path)).status,404);
   const redirect=await fetch(url+'/website/',{redirect:'manual'});assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),'/');
 });
 test('all derived copy follows facts across duration, SIM, registration and transmission combinations',()=>{

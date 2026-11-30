@@ -1,6 +1,6 @@
 // Reference layout kept separate from dashboard copy and validation rules.
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icon = (name, cls = '') => `<img class="${cls}" src="${name === 'whatsapp' ? 'lowa.png' : `oke-icon-${name}.svg`}" alt="">`;
+const icon = (name, cls = '') => `<img class="${cls}" src="${name === 'whatsapp' ? 'assets/whatsapp.webp' : `oke-icon-${name}.svg`}" alt="">`;
 export function referenceCard(p, href, seasonal) {
   const name = p.name === 'OK Deal' ? 'Oke Deal' : p.name;
   const title = p.duration === 10 && p.unit === 'jam' && p.simIncluded ? '10 Jam Kursus + SIM A' : p.title;
@@ -22,7 +22,7 @@ export function referenceCard(p, href, seasonal) {
   <div class="plan-heading">
     <span class="car-icon" aria-hidden="true"><img src="promo/nataru-car.svg" width="22" height="22" alt=""></span>
     <div><h3>${escape(name)}</h3>${chips}</div>
-    <img class="ticket-ornament" src="promo/nataru-ornament.svg" width="96" height="74" alt="">
+    <span class="ticket-ornament" aria-hidden="true"><img src="promo/nataru-ornament.svg" width="96" height="74" alt=""></span>
   </div>
   <div class="ticket-divider" aria-hidden="true"><span></span></div>
   <div class="ticket-offer">

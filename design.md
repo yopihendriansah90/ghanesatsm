@@ -8,7 +8,7 @@ Landing page statis untuk kursus mengemudi Ghanesa Tasikmalaya dengan visual yan
 
 1. Header fixed: logo `logoganesa.png`, navigasi, CTA WhatsApp, dan menu mobile.
 2. Hero: `herbobackgroudn.png`, headline, dua CTA, dan info bar.
-3. Program: kartu manual memakai `manual.png`, kartu matic memakai `matick.png`.
+3. Program: kartu promo dari generator dan paket reguler dengan ikon SVG lokal.
 4. Keunggulan: tiga kartu benefit.
 5. Alumni: lima foto `alumni1.png` sampai `alumni5.png`.
 6. Cara bergabung: empat langkah konsultasi sampai latihan.
@@ -28,11 +28,11 @@ Landing page statis untuk kursus mengemudi Ghanesa Tasikmalaya dengan visual yan
 ## Teknologi
 
 - HTML semantic dan anchor navigation.
-- Tailwind CSS melalui CDN dengan konfigurasi warna dan font inline.
+- Tailwind CSS dikompilasi ke `tailwind.generated.css` saat menjalankan server lokal, tes, atau build. Tema ada di `tailwind.config.cjs`.
 - CSS tambahan di `style.css` untuk hero, cards, peta dekoratif, breakpoint, dan visual detail.
 - JavaScript vanilla di `script.js` untuk menu mobile, FAQ, carousel alumni, dan active navigation.
 - Font utama: Plus Jakarta Sans melalui Google Fonts.
-- Ikon UI: Google Material Symbols Outlined melalui Google Fonts.
+- Ikon UI: sprite SVG lokal `assets/icons.svg` dan file SVG paket reguler.
 
 ## Responsive
 
@@ -42,17 +42,15 @@ Landing page statis untuk kursus mengemudi Ghanesa Tasikmalaya dengan visual yan
 
 ## Asset Mapping
 
-- `logoganesa.png`: logo header/footer.
-- `herbobackgroudn.png`: background hero.
-- `manual.png`: visual kursus manual.
-- `matick.png`: visual kursus matic.
-- `alumni1.png`–`alumni5.png`: galeri alumni.
+- `assets/brand-logo.webp`: logo header dan footer.
+- `assets/hero-900.webp` dan `assets/hero-1600.webp`: gambar hero responsif. `herbobackgroudn.png` menjadi fallback.
+- `assets/alumni*-440.webp` dan `assets/alumni*-760.webp`: thumbnail yang dimuat saat galeri didekati. `alumni1.png`–`alumni5.png` dipakai di lightbox.
 - `desain landing page.png`: referensi visual, tidak digunakan sebagai elemen halaman.
 - Google Maps iframe: lokasi Kursus Mengemudi Mobil Ghanesa Tasikmalaya.
 
 ## CTA WhatsApp dan Animasi
 
-- `lowa.png` digunakan sebagai ikon semua link WhatsApp dan floating CTA.
+- CTA global dan floating CTA memakai `assets/whatsapp.webp`. Kartu paket memakai ikon SVG.
 - Floating CTA berada fixed di kanan bawah; mobile tampil sebagai tombol bulat dan desktop melebar saat hover/focus.
 - Entrance animation menggunakan `IntersectionObserver` dan class `reveal`, `reveal-left`, `reveal-right`, `scale-in`, serta `stagger-item`.
 - Animasi desktop meliputi hover lift pada card, floating hero, pulse WhatsApp, zoom foto alumni, dan pulse panah langkah.

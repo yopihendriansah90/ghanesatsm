@@ -11,5 +11,12 @@ if errorlevel 1 (
   exit /b 1
 )
 :run
-node tools/server.mjs --open
+if not exist "node_modules\tailwindcss\package.json" (
+  call npm ci
+  if errorlevel 1 (
+    pause
+    exit /b 1
+  )
+)
+call npm run dashboard -- --open
 pause

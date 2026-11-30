@@ -4,7 +4,7 @@ Website publik berupa HTML statis. Dashboard promo hanya berjalan di komputer lo
 
 ## Persiapan sekali
 
-Pasang Node.js LTS (minimal Node 22) dari https://nodejs.org. Pada komputer ini Node LTS juga dipasang di `%LOCALAPPDATA%\Programs\NodeJS`. Buka ulang terminal/VS Code untuk memuat PATH terbaru. Tidak ada dependensi npm yang perlu diunduh.
+Pasang Node.js LTS (minimal Node 22, versi proyek Node 24) dari https://nodejs.org. Pada komputer ini Node LTS juga dipasang di `%LOCALAPPDATA%\Programs\NodeJS`. Buka ulang terminal/VS Code untuk memuat PATH terbaru, lalu jalankan `npm ci` dari root repository. Launcher Windows juga memasang dependensi bila Tailwind belum tersedia.
 
 ## Update promo setiap bulan
 
@@ -35,6 +35,8 @@ Hentikan server dengan Ctrl+C. Dashboard memberikan peringatan ketika ditutup sa
 - `dist/`: hasil publik dari `npm run build`, diabaikan Git.
 
 `npm run generate` memperbarui blok promo pada index lokal. `npm run build` menghasilkan halaman dari data terbaru ke dist tanpa mengubah index lokal. Konten promo dan FAQ sudah tersedia dalam HTML sebelum JavaScript dijalankan.
+
+Tailwind dikompilasi secara lokal sebelum menjalankan server, tes, atau build. Jika mengubah kelas di template saat server sedang berjalan, jalankan `npm run css:build` lalu muat ulang halaman. Perubahan data promo lewat dashboard menggunakan kelas yang sama.
 
 Input ditampilkan sebagai teks biasa; tidak dapat dipakai untuk memasukkan kode HTML atau URL tombol. Nomor WhatsApp tetap 6282116193939. Tanggal diformat dalam bahasa Indonesia tanpa dipengaruhi zona waktu komputer.
 

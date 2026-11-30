@@ -5,7 +5,18 @@ import { fileURLToPath } from 'node:url';
 import { promoCopy, dateLabel } from './promo-content.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const PUBLIC_FILES = ["regular-packages.css","package-registration.png","package-people.png","package-steering.png","package-license.png","package-person.png","package-shield.png","package-calendar.png","package-gear.png","package-check.png","package-schedule.png","package-whatsapp.png","package-arrow.png","oke-deal.css","oke-background.png","oke-icon-arrow.svg","oke-icon-calendar.svg","oke-icon-car.svg","oke-icon-check.svg","oke-icon-cross.svg","oke-icon-crown.svg","oke-icon-whatsapp.svg","oke-original.jpg", 'index.html', 'style.css', 'script.js', 'logoganesa.png', 'logoig.png', 'lowa.png', 'herbobackgroudn.png', 'manual.png', 'matick.png', 'alumni1.png', 'alumni2.png', 'alumni3.png', 'alumni4.png', 'alumni5.png', 'promo/background-natal-tahun-baru.svg', 'promo/nataru-car.svg', 'promo/nataru-ornament.svg'];
+export const PUBLIC_FILES = [
+  'index.html', 'tailwind.generated.css', 'style.css', 'oke-deal.css', 'regular-packages.css', 'script.js',
+  'assets/favicon.png', 'assets/brand-logo.webp', 'assets/instagram.webp', 'assets/whatsapp.webp', 'herbobackgroudn.png',
+  'assets/hero-900.webp', 'assets/hero-1600.webp', 'assets/icons.svg',
+  'assets/package-registration.svg', 'assets/package-people.svg', 'assets/package-steering.svg',
+  'assets/package-license.svg', 'assets/package-person.svg', 'assets/package-shield.svg', 'assets/package-calendar.svg',
+  'assets/package-gear.svg', 'assets/package-check.svg', 'assets/package-schedule.svg', 'assets/package-whatsapp.svg',
+  ...[1, 2, 3, 4, 5].flatMap(i => [`alumni${i}.png`, `assets/alumni${i}-440.webp`, `assets/alumni${i}-760.webp`]),
+  'oke-background.png', 'oke-icon-calendar.svg', 'oke-icon-car.svg', 'oke-icon-check.svg',
+  'oke-icon-cross.svg', 'oke-icon-crown.svg', 'oke-icon-whatsapp.svg',
+  'promo/background-natal-tahun-baru.svg', 'promo/nataru-car.svg', 'promo/nataru-ornament.svg',
+];
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const rupiah = value => 'Rp' + new Intl.NumberFormat('id-ID').format(value);
 const phone = '6282116193939';

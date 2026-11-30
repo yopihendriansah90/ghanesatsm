@@ -1,0 +1,224 @@
+{
+  "browser": "Chrome/158.0.8127.88",
+  "profile": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "downloadKbps": 5000,
+    "uploadKbps": 750,
+    "latencyMs": 150,
+    "cpuMultiplier": 4,
+    "cacheDisabled": true
+  },
+  "resources": [
+    {
+      "url": "/",
+      "kind": "Document",
+      "priority": "VeryHigh",
+      "startMs": 0,
+      "status": 200,
+      "responseMs": 184,
+      "mime": "text/html",
+      "endMs": 240,
+      "bytes": 45661
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2",
+      "kind": "Stylesheet",
+      "priority": "VeryHigh",
+      "startMs": 199,
+      "status": 200,
+      "responseMs": 434,
+      "mime": "text/css",
+      "endMs": 436,
+      "bytes": 1094
+    },
+    {
+      "url": "/tailwind.generated.css",
+      "kind": "Stylesheet",
+      "priority": "VeryHigh",
+      "startMs": 200,
+      "status": 200,
+      "responseMs": 378,
+      "mime": "text/css",
+      "endMs": 475,
+      "bytes": 13683
+    },
+    {
+      "url": "/style.css",
+      "kind": "Stylesheet",
+      "priority": "VeryHigh",
+      "startMs": 200,
+      "status": 200,
+      "responseMs": 386,
+      "mime": "text/css",
+      "endMs": 647,
+      "bytes": 41653
+    },
+    {
+      "url": "/oke-deal.css",
+      "kind": "Stylesheet",
+      "priority": "VeryHigh",
+      "startMs": 200,
+      "status": 200,
+      "responseMs": 400,
+      "mime": "text/css",
+      "endMs": 553,
+      "bytes": 20859
+    },
+    {
+      "url": "/regular-packages.css",
+      "kind": "Stylesheet",
+      "priority": "VeryHigh",
+      "startMs": 200,
+      "status": 200,
+      "responseMs": 401,
+      "mime": "text/css",
+      "endMs": 456,
+      "bytes": 6560
+    },
+    {
+      "url": "/assets/brand-logo.webp",
+      "kind": "Image",
+      "priority": "Medium",
+      "startMs": 200,
+      "status": 200,
+      "responseMs": 401,
+      "mime": "image/webp",
+      "endMs": 663,
+      "bytes": 41582
+    },
+    {
+      "url": "/assets/hero-900.webp",
+      "kind": "Image",
+      "priority": "High",
+      "startMs": 201,
+      "status": 200,
+      "responseMs": 401,
+      "mime": "image/webp",
+      "endMs": 694,
+      "bytes": 47064
+    },
+    {
+      "url": "/promo/nataru-car.svg",
+      "kind": "Image",
+      "priority": "Low",
+      "startMs": 201,
+      "status": 200,
+      "responseMs": 1825,
+      "mime": "image/svg+xml",
+      "endMs": 727,
+      "bytes": 1053
+    },
+    {
+      "url": "/promo/nataru-ornament.svg",
+      "kind": "Image",
+      "priority": "Low",
+      "startMs": 201,
+      "status": 200,
+      "responseMs": 1829,
+      "mime": "image/svg+xml",
+      "endMs": 820,
+      "bytes": 995
+    },
+    {
+      "url": "/oke-icon-whatsapp.svg",
+      "kind": "Image",
+      "priority": "Medium",
+      "startMs": 201,
+      "status": 200,
+      "responseMs": 651,
+      "mime": "image/svg+xml",
+      "endMs": 648,
+      "bytes": 462
+    },
+    {
+      "url": "/assets/icons.svg",
+      "kind": "Other",
+      "priority": "Low",
+      "startMs": 213,
+      "status": 200,
+      "responseMs": 1835,
+      "mime": "image/svg+xml",
+      "endMs": 821,
+      "bytes": 4110
+    },
+    {
+      "url": "/assets/whatsapp.webp",
+      "kind": "Image",
+      "priority": "Low",
+      "startMs": 239,
+      "status": 200,
+      "responseMs": 1857,
+      "mime": "image/webp",
+      "endMs": 836,
+      "bytes": 6046
+    },
+    {
+      "url": "/script.js",
+      "kind": "Script",
+      "priority": "High",
+      "startMs": 242,
+      "status": 200,
+      "responseMs": 1966,
+      "mime": "text/javascript",
+      "endMs": 727,
+      "bytes": 28629
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+      "kind": "Font",
+      "priority": "VeryHigh",
+      "startMs": 754,
+      "status": 200,
+      "responseMs": 2198,
+      "mime": "font/woff2",
+      "endMs": 978,
+      "bytes": 27890
+    },
+    {
+      "url": "/promo/background-natal-tahun-baru.svg",
+      "kind": "Image",
+      "priority": "Low",
+      "startMs": 1057,
+      "status": 200,
+      "responseMs": 1860,
+      "mime": "image/svg+xml",
+      "endMs": 1753,
+      "bytes": 326905
+    },
+    {
+      "url": "/oke-icon-cross.svg",
+      "kind": "Image",
+      "priority": "Low",
+      "startMs": 1073,
+      "status": 200,
+      "responseMs": 1936,
+      "mime": "image/svg+xml",
+      "endMs": 1248,
+      "bytes": 384
+    },
+    {
+      "url": "/assets/icons.svg",
+      "kind": "Other",
+      "priority": "Low",
+      "startMs": 1978,
+      "status": 200,
+      "responseMs": 2763,
+      "mime": "image/svg+xml",
+      "endMs": 2202,
+      "bytes": 4110
+    },
+    {
+      "url": "/assets/favicon.png",
+      "kind": "Other",
+      "priority": "High",
+      "startMs": 2886,
+      "status": 200,
+      "responseMs": 3080,
+      "mime": "image/png",
+      "endMs": 3079,
+      "bytes": 5715
+    }
+  ]
+}

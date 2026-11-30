@@ -8,34 +8,14 @@
       content="Kursus mengemudi Ghanesa Tasikmalaya untuk belajar manual dan matic dengan aman dan percaya diri."
     />
     <title>Kursus Mengemudi Ghanesa Tasikmalaya</title>
-    <link rel="icon" href="logoganesa.png" type="image/png" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] },
-            colors: {
-              navy: "#082d6b",
-              blue: "#1478e8",
-              sky: "#f0f8ff",
-              yellow: "#ffd21e",
-            },
-            boxShadow: { soft: "0 15px 40px rgba(8, 45, 107, .10)" },
-          },
-        },
-      };
-    </script>
+    <link rel="stylesheet" href="tailwind.generated.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="oke-deal.css" />
   <link rel="stylesheet" href="regular-packages.css" />
@@ -54,7 +34,7 @@
           aria-label="Ghanesa, kembali ke beranda"
         >
           <img
-            src="logoganesa.png"
+            src="assets/brand-logo.webp"
             alt="Logo Kursus Mengemudi Ghanesa"
             class="h-12 w-12 object-contain"
           />
@@ -121,11 +101,16 @@
 
     <main>
       <section id="beranda" class="hero relative overflow-hidden pt-[78px]">
+        <picture class="hero-art" aria-hidden="true">
+          <source type="image/webp" media="(max-width: 640px)" srcset="assets/hero-900.webp" />
+          <source type="image/webp" srcset="assets/hero-1600.webp" />
+          <img src="herbobackgroudn.png" width="1774" height="887" fetchpriority="high" alt="" />
+        </picture>
         <div
           class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-transparent lg:w-[58%]"
         ></div>
         <div
-          class="relative mx-auto grid min-h-[575px] max-w-7xl items-center px-5 py-16 lg:grid-cols-2 lg:px-8 lg:py-20"
+          class="hero-content relative mx-auto grid min-h-[575px] max-w-7xl items-center px-5 py-16 lg:grid-cols-2 lg:px-8 lg:py-20"
         >
           <div class="hero-copy max-w-xl">
             <!-- <p class="eyebrow">Pusat Kursus Mengemudi · Tasikmalaya</p> -->
@@ -150,7 +135,7 @@
             </div>
           </div>
         </div>
-        <div class="relative mx-auto -mb-10 max-w-6xl px-5 lg:px-8">
+        <div class="hero-info relative mx-auto -mb-10 max-w-6xl px-5 lg:px-8">
           <div
             class="grid gap-3 rounded-2xl bg-white p-4 shadow-soft sm:grid-cols-3 sm:divide-x sm:divide-slate-200 sm:p-5"
           >
@@ -189,7 +174,7 @@
   <div class="plan-heading">
     <span class="car-icon" aria-hidden="true"><img src="promo/nataru-car.svg" width="22" height="22" alt=""></span>
     <div><h3>Crazy Deal</h3><div class="chips"><span>Manual</span><span>Matic</span></div></div>
-    <img class="ticket-ornament" src="promo/nataru-ornament.svg" width="96" height="74" alt="">
+    <span class="ticket-ornament" aria-hidden="true"><img src="promo/nataru-ornament.svg" width="96" height="74" alt=""></span>
   </div>
   <div class="ticket-divider" aria-hidden="true"><span></span></div>
   <div class="ticket-offer">
@@ -207,7 +192,7 @@
   <div class="plan-heading">
     <span class="car-icon" aria-hidden="true"><img src="promo/nataru-car.svg" width="22" height="22" alt=""></span>
     <div><h3>Nataru Package</h3><div class="chips"><span>Manual</span><span>Matic</span></div></div>
-    <img class="ticket-ornament" src="promo/nataru-ornament.svg" width="96" height="74" alt="">
+    <span class="ticket-ornament" aria-hidden="true"><img src="promo/nataru-ornament.svg" width="96" height="74" alt=""></span>
   </div>
   <div class="ticket-divider" aria-hidden="true"><span></span></div>
   <div class="ticket-offer">
@@ -224,12 +209,12 @@
 
       <section id="paket-reguler" class="section-pad regular-section" aria-labelledby="regular-heading">
 <div class="section-wrap"><div class="section-heading"><p class="eyebrow">PROGRAM &amp; PAKET</p><h2 id="regular-heading">Pilih Paket Belajar Mengemudimu</h2><p>Manual atau matic, pilih kelas yang sesuai kebutuhanmu.</p></div>
-<div class="regular-summary"><div class="package-info-item"><span class="package-icon " aria-hidden="true"><img src="package-registration.png" alt=""></span><p><strong>Pendaftaran Rp100.000</strong><span>Terpisah dari biaya kursus.</span></p></div><div class="package-info-item"><span class="package-icon " aria-hidden="true"><img src="package-gear.png" alt=""></span><p><strong>Manual &amp; matic, biaya sama</strong><span>Boleh mencampur latihan kedua transmisi.</span></p></div></div>
-<div class="regular-grid"><article class="regular-card regular-card-priority" aria-describedby="priority-benefits-heading"><div class="regular-priority-summary"><p class="regular-class-label">Pilihan dengan garansi</p><div class="package-card-heading"><span class="package-icon package-class-icon" aria-hidden="true"><img src="package-shield.png" alt=""></span><div><h3>Kelas Prioritas</h3><p class="regular-price">Rp2.500.000</p><p class="regular-meetings"><span class="package-icon " aria-hidden="true"><img src="package-calendar.png" alt=""></span><span>15 kali pertemuan</span></p><p class="package-fee">+ biaya pendaftaran Rp100.000</p></div></div></div>
-<div class="regular-priority-benefits"><h4 id="priority-benefits-heading">Keunggulan Kelas Prioritas</h4><ul class="regular-benefits"><li><span class="package-icon " aria-hidden="true"><img src="package-check.png" alt=""></span><span>Bebas pilih jadwal</span></li><li><span class="package-icon " aria-hidden="true"><img src="package-check.png" alt=""></span><span>Gratis pengulangan jika belum bisa</span></li><li><span class="package-icon " aria-hidden="true"><img src="package-check.png" alt=""></span><span>Garansi sampai bisa</span></li></ul><a class="regular-button" href="https://wa.me/6282116193939?text=Halo%20Ghanesa%2C%20saya%20ingin%20konsultasi%20Kelas%20Prioritas%20Paket%20Reguler%2C%20biaya%20kursus%20Rp2.500.000%20untuk%2015%20kali%20pertemuan."><span class="package-icon whatsapp-icon" aria-hidden="true"><img src="package-whatsapp.png" alt=""></span><span>Tanya Paket Prioritas</span></a></div></article><article class="regular-card"><div class="package-card-heading"><span class="package-icon package-class-icon" aria-hidden="true"><img src="package-steering.png" alt=""></span><div><h3>Kelas Eksekutif</h3><p class="regular-price">Rp1.750.000</p><p class="regular-meetings"><span class="package-icon " aria-hidden="true"><img src="package-calendar.png" alt=""></span><span>10 kali pertemuan</span></p></div></div><p class="package-fee">+ biaya pendaftaran Rp100.000</p><a class="regular-button" href="https://wa.me/6282116193939?text=Halo%20Ghanesa%2C%20saya%20ingin%20konsultasi%20Kelas%20Eksekutif%20Paket%20Reguler%2C%20biaya%20kursus%20Rp1.750.000%20untuk%2010%20kali%20pertemuan."><span class="package-icon whatsapp-icon" aria-hidden="true"><img src="package-whatsapp.png" alt=""></span><span>Tanya Paket Ini</span></a></article>
-<article class="regular-card"><div class="package-card-heading"><span class="package-icon package-class-icon" aria-hidden="true"><img src="package-people.png" alt=""></span><div><h3>Kelas Prima</h3><p class="regular-price">Rp1.100.000</p><p class="regular-meetings"><span class="package-icon " aria-hidden="true"><img src="package-calendar.png" alt=""></span><span>6 kali pertemuan</span></p></div></div><p class="package-fee">+ biaya pendaftaran Rp100.000</p><a class="regular-button" href="https://wa.me/6282116193939?text=Halo%20Ghanesa%2C%20saya%20ingin%20konsultasi%20Kelas%20Prima%20Paket%20Reguler%2C%20biaya%20kursus%20Rp1.100.000%20untuk%206%20kali%20pertemuan."><span class="package-icon whatsapp-icon" aria-hidden="true"><img src="package-whatsapp.png" alt=""></span><span>Tanya Paket Ini</span></a></article>
-<article class="regular-card"><div class="package-card-heading"><span class="package-icon package-class-icon" aria-hidden="true"><img src="package-person.png" alt=""></span><div><h3>Kelas Mandiri</h3><p class="regular-price">Rp850.000</p><p class="regular-meetings"><span class="package-icon " aria-hidden="true"><img src="package-calendar.png" alt=""></span><span>6 kali pertemuan</span></p></div></div><p class="package-fee">+ biaya pendaftaran Rp100.000</p><a class="regular-button" href="https://wa.me/6282116193939?text=Halo%20Ghanesa%2C%20saya%20ingin%20konsultasi%20Kelas%20Mandiri%20Paket%20Reguler%2C%20biaya%20kursus%20Rp850.000%20untuk%206%20kali%20pertemuan."><span class="package-icon whatsapp-icon" aria-hidden="true"><img src="package-whatsapp.png" alt=""></span><span>Tanya Paket Ini</span></a></article></div>
-<div class="regular-info" aria-label="Jadwal dan pilihan tambahan"><div class="package-info-item"><span class="package-icon " aria-hidden="true"><img src="package-schedule.png" alt=""></span><p><strong>Jadwal reguler: Senin–Sabtu</strong><span>Tambahan Rp25.000 untuk Minggu/tanggal merah.</span></p></div><div class="package-info-item"><span class="package-icon " aria-hidden="true"><img src="package-license.png" alt=""></span><p><strong>Opsional pembuatan SIM A</strong><span>Tambahan Rp750.000 di luar kursus dan pendaftaran.</span></p></div></div><p class="package-help">Butuh bantuan memilih kelas? Konsultasikan dengan admin.</p></div></section>
+<div class="regular-summary"><div class="package-info-item"><span class="package-icon " aria-hidden="true"><img src="assets/package-registration.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><p><strong>Pendaftaran Rp100.000</strong><span>Terpisah dari biaya kursus.</span></p></div><div class="package-info-item"><span class="package-icon " aria-hidden="true"><img src="assets/package-gear.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><p><strong>Manual &amp; matic, biaya sama</strong><span>Boleh mencampur latihan kedua transmisi.</span></p></div></div>
+<div class="regular-grid"><article class="regular-card regular-card-priority" aria-describedby="priority-benefits-heading"><div class="regular-priority-summary"><p class="regular-class-label">Pilihan dengan garansi</p><div class="package-card-heading"><span class="package-icon package-class-icon" aria-hidden="true"><img src="assets/package-shield.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><div><h3>Kelas Prioritas</h3><p class="regular-price">Rp2.500.000</p><p class="regular-meetings"><span class="package-icon " aria-hidden="true"><img src="assets/package-calendar.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><span>15 kali pertemuan</span></p><p class="package-fee">+ biaya pendaftaran Rp100.000</p></div></div></div>
+<div class="regular-priority-benefits"><h4 id="priority-benefits-heading">Keunggulan Kelas Prioritas</h4><ul class="regular-benefits"><li><span class="package-icon " aria-hidden="true"><img src="assets/package-check.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><span>Bebas pilih jadwal</span></li><li><span class="package-icon " aria-hidden="true"><img src="assets/package-check.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><span>Gratis pengulangan jika belum bisa</span></li><li><span class="package-icon " aria-hidden="true"><img src="assets/package-check.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><span>Garansi sampai bisa</span></li></ul><a class="regular-button" href="https://wa.me/6282116193939?text=Halo%20Ghanesa%2C%20saya%20ingin%20konsultasi%20Kelas%20Prioritas%20Paket%20Reguler%2C%20biaya%20kursus%20Rp2.500.000%20untuk%2015%20kali%20pertemuan."><span class="package-icon whatsapp-icon" aria-hidden="true"><img src="assets/package-whatsapp.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><span>Tanya Paket Prioritas</span></a></div></article><article class="regular-card"><div class="package-card-heading"><span class="package-icon package-class-icon" aria-hidden="true"><img src="assets/package-steering.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><div><h3>Kelas Eksekutif</h3><p class="regular-price">Rp1.750.000</p><p class="regular-meetings"><span class="package-icon " aria-hidden="true"><img src="assets/package-calendar.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><span>10 kali pertemuan</span></p></div></div><p class="package-fee">+ biaya pendaftaran Rp100.000</p><a class="regular-button" href="https://wa.me/6282116193939?text=Halo%20Ghanesa%2C%20saya%20ingin%20konsultasi%20Kelas%20Eksekutif%20Paket%20Reguler%2C%20biaya%20kursus%20Rp1.750.000%20untuk%2010%20kali%20pertemuan."><span class="package-icon whatsapp-icon" aria-hidden="true"><img src="assets/package-whatsapp.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><span>Tanya Paket Ini</span></a></article>
+<article class="regular-card"><div class="package-card-heading"><span class="package-icon package-class-icon" aria-hidden="true"><img src="assets/package-people.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><div><h3>Kelas Prima</h3><p class="regular-price">Rp1.100.000</p><p class="regular-meetings"><span class="package-icon " aria-hidden="true"><img src="assets/package-calendar.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><span>6 kali pertemuan</span></p></div></div><p class="package-fee">+ biaya pendaftaran Rp100.000</p><a class="regular-button" href="https://wa.me/6282116193939?text=Halo%20Ghanesa%2C%20saya%20ingin%20konsultasi%20Kelas%20Prima%20Paket%20Reguler%2C%20biaya%20kursus%20Rp1.100.000%20untuk%206%20kali%20pertemuan."><span class="package-icon whatsapp-icon" aria-hidden="true"><img src="assets/package-whatsapp.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><span>Tanya Paket Ini</span></a></article>
+<article class="regular-card"><div class="package-card-heading"><span class="package-icon package-class-icon" aria-hidden="true"><img src="assets/package-person.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><div><h3>Kelas Mandiri</h3><p class="regular-price">Rp850.000</p><p class="regular-meetings"><span class="package-icon " aria-hidden="true"><img src="assets/package-calendar.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><span>6 kali pertemuan</span></p></div></div><p class="package-fee">+ biaya pendaftaran Rp100.000</p><a class="regular-button" href="https://wa.me/6282116193939?text=Halo%20Ghanesa%2C%20saya%20ingin%20konsultasi%20Kelas%20Mandiri%20Paket%20Reguler%2C%20biaya%20kursus%20Rp850.000%20untuk%206%20kali%20pertemuan."><span class="package-icon whatsapp-icon" aria-hidden="true"><img src="assets/package-whatsapp.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><span>Tanya Paket Ini</span></a></article></div>
+<div class="regular-info" aria-label="Jadwal dan pilihan tambahan"><div class="package-info-item"><span class="package-icon " aria-hidden="true"><img src="assets/package-schedule.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><p><strong>Jadwal reguler: Senin–Sabtu</strong><span>Tambahan Rp25.000 untuk Minggu/tanggal merah.</span></p></div><div class="package-info-item"><span class="package-icon " aria-hidden="true"><img src="assets/package-license.svg" width="48" height="48" loading="lazy" decoding="async" alt=""></span><p><strong>Opsional pembuatan SIM A</strong><span>Tambahan Rp750.000 di luar kursus dan pendaftaran.</span></p></div></div><p class="package-help">Butuh bantuan memilih kelas? Konsultasikan dengan admin.</p></div></section>
 
 
 
@@ -281,56 +266,56 @@
           </div>
           <div class="facilities-grid">
             <article class="feature-card facility-card">
-              <span class="feature-icon" aria-hidden="true"><span class="material-symbols-outlined">directions_car</span></span>
+              <span class="feature-icon" aria-hidden="true"><svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#car"></use></svg></span>
               <div>
                 <h4>Mobil Bersih &amp; Full AC</h4>
                 <p>Mobil bersih, wangi, dan ber-AC untuk kenyamanan selama latihan.</p>
               </div>
             </article>
             <article class="feature-card facility-card">
-              <span class="feature-icon" aria-hidden="true"><span class="material-symbols-outlined">support_agent</span></span>
+              <span class="feature-icon" aria-hidden="true"><svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#headset"></use></svg></span>
               <div>
                 <h4>Instruktur Profesional &amp; Sabar</h4>
                 <p>Belajar didampingi instruktur profesional dengan pendekatan yang sabar.</p>
               </div>
             </article>
             <article class="feature-card facility-card">
-              <span class="feature-icon" aria-hidden="true"><span class="material-symbols-outlined">schedule</span></span>
+              <span class="feature-icon" aria-hidden="true"><svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg></span>
               <div>
                 <h4>Jam Belajar Fleksibel</h4>
                 <p>Pilihan waktu belajar dari pagi sampai malam.</p>
               </div>
             </article>
             <article class="feature-card facility-card">
-              <span class="feature-icon" aria-hidden="true"><span class="material-symbols-outlined">person</span></span>
+              <span class="feature-icon" aria-hidden="true"><svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#person"></use></svg></span>
               <div>
                 <h4>Belajar Privat</h4>
                 <p>Satu mobil untuk satu peserta selama sesi latihan.</p>
               </div>
             </article>
             <article class="feature-card facility-card">
-              <span class="feature-icon" aria-hidden="true"><span class="material-symbols-outlined">local_drink</span></span>
+              <span class="feature-icon" aria-hidden="true"><svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#drink"></use></svg></span>
               <div>
                 <h4>Minuman Gratis</h4>
                 <p>Gratis softdrink atau air mineral setiap pertemuan.</p>
               </div>
             </article>
             <article class="feature-card facility-card">
-              <span class="feature-icon" aria-hidden="true"><span class="material-symbols-outlined">verified</span></span>
+              <span class="feature-icon" aria-hidden="true"><svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#verified"></use></svg></span>
               <div>
                 <h4>Garansi Pelayanan</h4>
                 <p>Garansi pelayanan staf dan pengajar.</p>
               </div>
             </article>
             <article class="feature-card facility-card">
-              <span class="feature-icon" aria-hidden="true"><span class="material-symbols-outlined">car_repair</span></span>
+              <span class="feature-icon" aria-hidden="true"><svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#repair"></use></svg></span>
               <div>
                 <h4>Bonus Materi &amp; Konsultasi</h4>
                 <p>Materi perawatan dan perbaikan ringan, serta konsultasi berkesinambungan.</p>
               </div>
             </article>
             <article class="feature-card facility-card">
-              <span class="feature-icon" aria-hidden="true"><span class="material-symbols-outlined">verified_user</span></span>
+              <span class="feature-icon" aria-hidden="true"><svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#shield"></use></svg></span>
               <div>
                 <h4>Garansi Belajar Sampai Bisa</h4>
                 <p>Khusus Kelas Prioritas: gratis pengulangan jika belum bisa.</p>
@@ -359,35 +344,35 @@
             aria-live="polite"
           >
             <figure class="alumni-card">
-              <img src="alumni1.png" alt="Alumni Ghanesa 1" />
+              <button class="alumni-thumbnail" type="button" aria-label="Buka foto alumni Ghanesa 1"><img src="assets/alumni1-440.webp" srcset="assets/alumni1-440.webp 440w, assets/alumni1-760.webp 760w" sizes="(min-width: 1240px) 365px, (min-width: 768px) 30vw, calc(100vw - 40px)" width="760" height="764" loading="lazy" decoding="async" draggable="false" data-full-src="alumni1.png" alt="Alumni Ghanesa 1" /></button>
               <figcaption>
                 <strong>Alumni Ghanesa</strong
                 ><span>Berhasil menyelesaikan kursus</span>
               </figcaption>
             </figure>
             <figure class="alumni-card">
-              <img src="alumni2.png" alt="Alumni Ghanesa 2" />
+              <button class="alumni-thumbnail" type="button" aria-label="Buka foto alumni Ghanesa 2"><img src="assets/alumni2-440.webp" srcset="assets/alumni2-440.webp 440w, assets/alumni2-760.webp 760w" sizes="(min-width: 1240px) 365px, (min-width: 768px) 30vw, calc(100vw - 40px)" width="760" height="764" loading="lazy" decoding="async" draggable="false" data-full-src="alumni2.png" alt="Alumni Ghanesa 2" /></button>
               <figcaption>
                 <strong>Alumni Ghanesa</strong
                 ><span>Berhasil menyelesaikan kursus</span>
               </figcaption>
             </figure>
             <figure class="alumni-card">
-              <img src="alumni3.png" alt="Alumni Ghanesa 3" />
+              <button class="alumni-thumbnail" type="button" aria-label="Buka foto alumni Ghanesa 3"><img src="assets/alumni3-440.webp" srcset="assets/alumni3-440.webp 440w, assets/alumni3-760.webp 760w" sizes="(min-width: 1240px) 365px, (min-width: 768px) 30vw, calc(100vw - 40px)" width="760" height="764" loading="lazy" decoding="async" draggable="false" data-full-src="alumni3.png" alt="Alumni Ghanesa 3" /></button>
               <figcaption>
                 <strong>Alumni Ghanesa</strong
                 ><span>Berhasil menyelesaikan kursus</span>
               </figcaption>
             </figure>
             <figure class="alumni-card mobile-slide">
-              <img src="alumni4.png" alt="Alumni Ghanesa 4" />
+              <button class="alumni-thumbnail" type="button" aria-label="Buka foto alumni Ghanesa 4"><img src="assets/alumni4-440.webp" srcset="assets/alumni4-440.webp 440w, assets/alumni4-760.webp 760w" sizes="(min-width: 1240px) 365px, (min-width: 768px) 30vw, calc(100vw - 40px)" width="760" height="764" loading="lazy" decoding="async" draggable="false" data-full-src="alumni4.png" alt="Alumni Ghanesa 4" /></button>
               <figcaption>
                 <strong>Alumni Ghanesa</strong
                 ><span>Berhasil menyelesaikan kursus</span>
               </figcaption>
             </figure>
             <figure class="alumni-card mobile-slide">
-              <img src="alumni5.png" alt="Alumni Ghanesa 5" />
+              <button class="alumni-thumbnail" type="button" aria-label="Buka foto alumni Ghanesa 5"><img src="assets/alumni5-440.webp" srcset="assets/alumni5-440.webp 440w, assets/alumni5-760.webp 760w" sizes="(min-width: 1240px) 365px, (min-width: 768px) 30vw, calc(100vw - 40px)" width="760" height="764" loading="lazy" decoding="async" draggable="false" data-full-src="alumni5.png" alt="Alumni Ghanesa 5" /></button>
               <figcaption>
                 <strong>Alumni Ghanesa</strong
                 ><span>Berhasil menyelesaikan kursus</span>
@@ -402,7 +387,7 @@
               data-alumni-prev
               aria-label="Lihat alumni sebelumnya"
             >
-              arrow_back
+              <svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-left"></use></svg>
             </button>
             <div class="alumni-dots flex items-center justify-center gap-1">
               <button
@@ -419,7 +404,7 @@
               data-alumni-next
               aria-label="Lihat alumni berikutnya"
             >
-              arrow_forward
+              <svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-right"></use></svg>
             </button>
           </div>
         </div>
@@ -625,7 +610,7 @@
                 <p><b>WhatsApp: 0821-1619-3939</b></p>
               </div>
               <a
-                href="https://maps.google.com/q=Ghanesa+Tasikmalaya"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Kursus+Mengemudi+Mobil+Ghanesa+Tasikmalaya%2C+Jl.+BKR%2C+Kota+Tasikmalaya"
                 target="_blank"
                 rel="noreferrer"
                 class="inline-flex rounded-full border-2 border-blue px-5 py-3 text-sm font-bold text-navy transition hover:bg-blue hover:text-white"
@@ -658,7 +643,9 @@
       >
         <div class="flex items-center gap-3">
           <img
-            src="logoganesa.png"
+            src="assets/brand-logo.webp"
+            loading="lazy"
+            decoding="async"
             alt="Logo Ghanesa"
             class="h-14 w-14 object-contain"
           />
@@ -677,7 +664,7 @@
           rel="noopener noreferrer"
           aria-label="Instagram Ghanesa"
         >
-          <img src="logoig.png" alt="" aria-hidden="true" />
+          <img src="assets/instagram.webp" width="96" height="96" loading="lazy" decoding="async" alt="" aria-hidden="true" />
           <span>@ghanesa_tsm</span>
 </a>
         <a
@@ -687,7 +674,6 @@
           rel="noopener noreferrer"
           aria-label="WhatsApp Ghanesa"
         >
-          <!-- <img src="lowa.png" alt="" aria-hidden="true" /> -->
           <span>0821-1619-3939</span>
 </a>
       </div>
@@ -702,7 +688,7 @@
       href="https://wa.me/6282116193939?text=Halo%20Ghanesa%2C%20saya%20ingin%20konsultasi%20kursus%20mengemudi."
       aria-label="Konsultasi melalui WhatsApp"
     >
-      <img src="lowa.png" alt="" aria-hidden="true" />
+      <img src="assets/whatsapp.webp" width="96" height="96" alt="" aria-hidden="true" />
       <span>Konsultasi WhatsApp</span>
 </a>
     <dialog
@@ -716,17 +702,17 @@
           type="button"
           aria-label="Tutup pratinjau foto"
         >
-          close
+          <svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"></use></svg>
         </button>
         <button
           class="lightbox-arrow lightbox-prev"
           type="button"
           aria-label="Lihat foto alumni sebelumnya"
         >
-          arrow_back
+          <svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-left"></use></svg>
         </button>
         <figure>
-          <img src="" alt="" />
+          <img alt="" />
           <figcaption></figcaption>
         </figure>
         <button
@@ -734,7 +720,7 @@
           type="button"
           aria-label="Lihat foto alumni berikutnya"
         >
-          arrow_forward
+          <svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-right"></use></svg>
         </button>
       </div>
     </dialog>

@@ -169,41 +169,46 @@ document.querySelectorAll("a[href*='wa.me']").forEach((link) => {
   });
   const icon = document.createElement('img');
   icon.className = 'whatsapp-icon';
-  icon.src = 'lowa.png';
+  icon.src = 'assets/whatsapp.webp';
   icon.alt = '';
   icon.setAttribute('aria-hidden', 'true');
   link.prepend(icon);
 });
 
-const materialIcon = (name, className = '') => {
-  const icon = document.createElement('span');
-  icon.className = `material-symbols-outlined ${className}`.trim();
-  icon.textContent = name;
+const siteIcon = (name) => {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const icon = document.createElementNS(namespace, 'svg');
+  icon.setAttribute('class', 'site-icon');
+  icon.setAttribute('viewBox', '0 0 24 24');
   icon.setAttribute('aria-hidden', 'true');
+  icon.setAttribute('focusable', 'false');
+  const use = document.createElementNS(namespace, 'use');
+  use.setAttribute('href', `assets/icons.svg#${name}`);
+  icon.append(use);
   return icon;
 };
 
 const setIcons = (selector, names) => document.querySelectorAll(selector).forEach((element, index) => {
   element.textContent = '';
-  element.append(materialIcon(names[index % names.length]));
+  element.append(siteIcon(names[index % names.length]));
 });
-setIcons('.info-icon', ['directions_car', 'location_on', 'chat']);
-setIcons('.program-icon', ['directions_car', 'directions_car']);
-setIcons('.feature-card:not(.facility-card) .feature-icon', ['directions_car', 'trending_up', 'verified_user']);
-setIcons('.contact-icon', ['location_on', 'chat']);
-setIcons('.step-card > span', ['chat', 'support_agent', 'event_available', 'directions_car']);
+setIcons('.info-icon', ['car', 'pin', 'chat']);
+setIcons('.program-icon', ['car']);
+setIcons('.feature-card:not(.facility-card) .feature-icon', ['car', 'trending', 'shield']);
+setIcons('.contact-icon', ['pin', 'chat']);
+setIcons('.step-card > span', ['chat', 'headset', 'calendar', 'car']);
 document.querySelectorAll('.check-list li').forEach((item) => {
-  const iconName = item.dataset.icon || 'check_circle';
+  const iconName = item.dataset.icon === 'close' ? 'close' : 'check-circle';
   item.textContent = item.textContent.replace(/^✓\s*/, '');
-  item.prepend(materialIcon(iconName));
+  item.prepend(siteIcon(iconName));
   item.classList.add('flex', 'items-center', 'gap-2');
 });
 document.querySelectorAll('.steps > i').forEach((arrow) => {
   arrow.textContent = '';
-  arrow.append(materialIcon('arrow_forward'));
+  arrow.append(siteIcon('arrow-right'));
 });
 const footerAddress = document.querySelector('footer .footer-item:not(.footer-social)');
-footerAddress?.prepend(materialIcon('location_on'));
+footerAddress?.prepend(siteIcon('pin'));
 
 const mapCard = document.querySelector('.map-card');
 if (mapCard) {
@@ -237,22 +242,29 @@ const lightboxClose = lightbox?.querySelector('.lightbox-close');
 const lightboxPrev = lightbox?.querySelector('.lightbox-prev');
 const lightboxNext = lightbox?.querySelector('.lightbox-next');
 let lightboxIndex = 0;
+let lightboxTrigger;
+let ignoreAlumniClickUntil = 0;
 const updateLightbox = (index) => {
   if (!lightboxImage || !alumni.length) return;
   lightboxIndex = (index + alumni.length) % alumni.length;
   const source = alumni[lightboxIndex]?.querySelector('img');
   if (!source) return;
-  lightboxImage.src = source.src;
+  lightboxImage.src = source.dataset.fullSrc || source.currentSrc || source.src;
   lightboxImage.alt = source.alt;
   if (lightboxCaption) lightboxCaption.textContent = `Alumni Ghanesa ${lightboxIndex + 1}`;
 };
-const openLightbox = (index) => {
+const openLightbox = (index, trigger) => {
   if (!lightbox || typeof lightbox.showModal !== 'function') return;
+  lightboxTrigger = trigger;
   updateLightbox(index);
   lightbox.showModal();
   lightboxClose?.focus();
 };
-alumni.forEach((card, index) => card.querySelector('img')?.addEventListener('click', () => openLightbox(index)));
+alumni.forEach((card, index) => card.querySelector('.alumni-thumbnail')?.addEventListener('click', (event) => {
+  if (event.detail > 0 && performance.now() < ignoreAlumniClickUntil) return;
+  openLightbox(index, event.currentTarget);
+}));
+lightbox?.addEventListener('close', () => lightboxTrigger?.focus({ preventScroll: true }));
 lightboxClose?.addEventListener('click', () => lightbox.close());
 lightboxPrev?.addEventListener('click', () => updateLightbox(lightboxIndex - 1));
 lightboxNext?.addEventListener('click', () => updateLightbox(lightboxIndex + 1));
@@ -275,18 +287,22 @@ lightbox?.addEventListener('touchend', (event) => {
 if (alumniTrack && !hasCarousel) alumniTrack.classList.add('alumni-static');
 const visibleAlumni = () => window.innerWidth >= 768 ? 3 : 1;
 const maxAlumniIndex = () => Math.max(0, alumni.length - visibleAlumni());
-if (dotWrap && hasCarousel) {
+const buildAlumniDots = () => {
+  if (!dotWrap || !hasCarousel) return;
   dotWrap.replaceChildren();
   for (let i = 0; i <= maxAlumniIndex(); i += 1) {
     const dot = document.createElement('button');
+    dot.type = 'button';
     dot.className = `dot${i === 0 ? ' active' : ''}`;
     dot.dataset.slide = i;
     dot.setAttribute('aria-label', `Slide ${i + 1}`);
     dot.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+    dot.addEventListener('click', () => moveAlumni(i));
     dotWrap.appendChild(dot);
   }
   dots = [...dotWrap.querySelectorAll('.dot')];
-} else if (dotWrap) dotWrap.remove();
+};
+if (dotWrap && !hasCarousel) dotWrap.remove();
 const moveAlumni = (index) => {
   if (!alumniTrack || !alumni.length) return;
   activeAlumniIndex = Math.max(0, Math.min(index, maxAlumniIndex()));
@@ -294,7 +310,10 @@ const moveAlumni = (index) => {
   const gap = Number.parseFloat(getComputedStyle(alumniTrack).gap) || 0;
   const step = alumni[0].getBoundingClientRect().width + gap;
   alumniTrack.style.transform = '';
-  alumni.forEach((card) => { card.style.transform = `translateX(-${activeAlumniIndex * step}px)`; });
+  alumni.forEach((card, cardIndex) => {
+    card.style.transform = `translateX(-${activeAlumniIndex * step}px)`;
+    card.inert = hasCarousel && (cardIndex < activeAlumniIndex || cardIndex >= activeAlumniIndex + visibleAlumni());
+  });
   dots.forEach((dot, dotIndex) => {
     const active = dotIndex === activeAlumniIndex;
     dot.classList.toggle('active', active);
@@ -303,9 +322,6 @@ const moveAlumni = (index) => {
   if (previousAlumni) previousAlumni.disabled = activeAlumniIndex === 0;
   if (nextAlumni) nextAlumni.disabled = activeAlumniIndex === maxAlumniIndex();
 };
-dots.forEach((dot, index) => dot.addEventListener('click', () => {
-  moveAlumni(index);
-}));
 previousAlumni?.addEventListener('click', () => moveAlumni(activeAlumniIndex - 1));
 nextAlumni?.addEventListener('click', () => moveAlumni(activeAlumniIndex + 1));
 let touchStartX = 0;
@@ -324,6 +340,7 @@ alumniTrack?.addEventListener('touchend', (event) => {
   const deltaX = touchEndX - touchStartX;
   const deltaY = touchEndY - touchStartY;
   if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+  ignoreAlumniClickUntil = performance.now() + 400;
   const nextIndex = deltaX < 0 ? activeAlumniIndex + 1 : activeAlumniIndex - 1;
   if (nextIndex >= 0 && nextIndex <= maxAlumniIndex()) moveAlumni(nextIndex);
 }, { passive: true });
@@ -339,6 +356,7 @@ alumniTrack?.addEventListener('mouseup', (event) => {
   isMouseDragging = false;
   alumniTrack.classList.remove('is-dragging');
   if (Math.abs(deltaX) < 45) return;
+  ignoreAlumniClickUntil = performance.now() + 400;
   const nextIndex = deltaX < 0 ? activeAlumniIndex + 1 : activeAlumniIndex - 1;
   if (nextIndex >= 0 && nextIndex <= maxAlumniIndex()) moveAlumni(nextIndex);
 });
@@ -349,6 +367,11 @@ alumniTrack?.addEventListener('mouseleave', () => {
 window.addEventListener('resize', () => {
   moveAlumni(Math.min(activeAlumniIndex, maxAlumniIndex()));
 });
+window.matchMedia('(min-width: 768px)').addEventListener('change', () => {
+  buildAlumniDots();
+  moveAlumni(activeAlumniIndex);
+});
+buildAlumniDots();
 moveAlumni(0);
 
 const testimonialTrack = document.querySelector('#testimonial-track');
@@ -448,7 +471,7 @@ const revealTargets = [
   ['.hero .shadow-soft', 'reveal reveal-right'],
   ['.section-heading', 'reveal'],
   ['.oke-section .oke-hero > *', 'reveal reveal-up'],
-  ['.oke-section .plan', 'reveal reveal-up'],
+  ['.oke-section:not(.nataru-promo) .plan', 'reveal reveal-up'],
   ['.oke-section .footnote', 'reveal'],
   ['.program-card', 'reveal reveal-up stagger-item'],
   ['.regular-card', 'reveal reveal-up stagger-item'],
@@ -465,13 +488,56 @@ revealTargets.forEach(([selector, classes]) => document.querySelectorAll(selecto
 
 const revealItems = [...document.querySelectorAll('.reveal')];
 if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver((entries, observer) => entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
+  const promoPlans = document.querySelector('.nataru-promo .plans');
+  const promoCards = promoPlans ? [...promoPlans.querySelectorAll('.plan')] : [];
+  const promoColumns = window.matchMedia('(min-width: 641px)');
+  const reducePromoMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const enterPromoCard = (card, index) => {
+    if (card.classList.contains('is-visible')) return;
+    card.classList.add('is-visible');
+    if (reducePromoMotion.matches || card.contains(document.activeElement)) {
+      card.classList.add('nataru-entered');
+      return;
     }
+    card.classList.add('animate__animated', index === 0 ? 'animate__fadeInLeft' : 'animate__fadeInRight');
+  };
+
+  const revealObserver = new IntersectionObserver((entries, observer) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const target = entry.target;
+    const promoIndex = promoCards.indexOf(target);
+    if (target === promoPlans) {
+      if (promoColumns.matches) promoCards.forEach(enterPromoCard);
+    } else if (promoIndex !== -1) {
+      if (!promoColumns.matches) enterPromoCard(target, promoIndex);
+    } else {
+      target.classList.add('is-visible');
+    }
+    observer.unobserve(target);
   }), { threshold: .12, rootMargin: '0px 0px -40px' });
   revealItems.forEach((element) => revealObserver.observe(element));
+
+  if (promoPlans) {
+    const observePromoCards = () => {
+      revealObserver.unobserve(promoPlans);
+      promoCards.forEach((card) => revealObserver.unobserve(card));
+      const pending = promoCards.filter((card) => !card.classList.contains('is-visible'));
+      if (!pending.length) return;
+      (promoColumns.matches ? [promoPlans] : pending).forEach((target) => revealObserver.observe(target));
+    };
+    promoCards.forEach((card) => {
+      const settle = (event) => {
+        if (event.target !== card || !['nataru-fade-in-left', 'nataru-fade-in-right'].includes(event.animationName)) return;
+        card.classList.remove('animate__animated', 'animate__fadeInLeft', 'animate__fadeInRight');
+        card.classList.add('nataru-entered');
+      };
+      card.addEventListener('animationend', settle);
+      card.addEventListener('animationcancel', settle);
+    });
+    promoPlans.querySelectorAll('.recommended .ticket-ornament').forEach((ornament) => revealObserver.observe(ornament));
+    promoColumns.addEventListener('change', observePromoCards);
+    observePromoCards();
+  }
 } else revealItems.forEach((element) => element.classList.add('is-visible'));
 
 const sections = [...document.querySelectorAll('main section[id]')];
