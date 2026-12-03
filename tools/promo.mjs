@@ -7,7 +7,7 @@ import { promoCopy, dateLabel } from './promo-content.mjs';
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const PUBLIC_FILES = [
   'index.html', 'tailwind.generated.css', 'style.css', 'oke-deal.css', 'regular-packages.css', 'script.js',
-  'assets/favicon.png', 'assets/brand-logo.webp', 'assets/instagram.webp', 'assets/whatsapp.webp', 'herbobackgroudn.png',
+  'assets/favicon.png', 'assets/brand-logo.webp', 'assets/instagram.webp', 'assets/whatsapp.webp', 'background.png',
   'assets/hero-900.webp', 'assets/hero-1600.webp', 'assets/icons.svg',
   'assets/package-registration.svg', 'assets/package-people.svg', 'assets/package-steering.svg',
   'assets/package-license.svg', 'assets/package-person.svg', 'assets/package-shield.svg', 'assets/package-calendar.svg',
@@ -15,7 +15,7 @@ export const PUBLIC_FILES = [
   ...[1, 2, 3, 4, 5].flatMap(i => [`alumni${i}.png`, `assets/alumni${i}-440.webp`, `assets/alumni${i}-760.webp`]),
   'oke-background.png', 'oke-icon-calendar.svg', 'oke-icon-car.svg', 'oke-icon-check.svg',
   'oke-icon-cross.svg', 'oke-icon-crown.svg', 'oke-icon-whatsapp.svg',
-  'promo/background-natal-tahun-baru.svg', 'promo/nataru-car.svg', 'promo/nataru-ornament.svg',
+  'bgpromo.png', 'promo/background-natal-tahun-baru.svg', 'promo/nataru-car.svg', 'promo/nataru-ornament.svg',
 ];
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const rupiah = value => 'Rp' + new Intl.NumberFormat('id-ID').format(value);

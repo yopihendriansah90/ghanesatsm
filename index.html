@@ -16,6 +16,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="tailwind.generated.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+      integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS"
+      crossorigin="anonymous"
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="oke-deal.css" />
   <link rel="stylesheet" href="regular-packages.css" />
@@ -104,7 +110,7 @@
         <picture class="hero-art" aria-hidden="true">
           <source type="image/webp" media="(max-width: 640px)" srcset="assets/hero-900.webp" />
           <source type="image/webp" srcset="assets/hero-1600.webp" />
-          <img src="herbobackgroudn.png" width="1774" height="887" fetchpriority="high" alt="" />
+          <img src="background.png" width="1672" height="941" fetchpriority="high" alt="" />
         </picture>
         <div
           class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-transparent lg:w-[58%]"
@@ -140,21 +146,27 @@
             class="grid gap-3 rounded-2xl bg-white p-4 shadow-soft sm:grid-cols-3 sm:divide-x sm:divide-slate-200 sm:p-5"
           >
             <div class="flex items-center gap-3 px-2">
-              <span class="info-icon">◉</span>
+              <span class="info-icon" aria-hidden="true">
+                <i class="fa-solid fa-car"></i>
+              </span>
               <div>
                 <b class="block text-sm text-navy">Manual &amp; Matic</b
                 ><small>Pilih sesuai kebutuhanmu</small>
               </div>
             </div>
             <div class="flex items-center gap-3 px-2 sm:pl-6">
-              <span class="info-icon">●</span>
+              <span class="info-icon" aria-hidden="true">
+                <svg class="site-icon" viewBox="0 0 24 24" focusable="false"><use href="assets/icons.svg#pin"></use></svg>
+              </span>
               <div>
                 <b class="block text-sm text-navy">Tasikmalaya</b
                 ><small>Jl. BKR, Kota Tasikmalaya</small>
               </div>
             </div>
             <div class="flex items-center gap-3 px-2 sm:pl-6">
-              <span class="info-icon">◌</span>
+              <span class="info-icon" aria-hidden="true">
+                <i class="fa-brands fa-whatsapp"></i>
+              </span>
               <div>
                 <b class="block text-sm text-navy">Konsultasi via WhatsApp</b
                 ><small>0821-1619-3939</small>
@@ -172,7 +184,7 @@
 <div class="plans"><article data-managed-promo class="plan">
 <div class="ticket-summary">
   <div class="plan-heading">
-    <span class="car-icon" aria-hidden="true"><img src="promo/nataru-car.svg" width="22" height="22" alt=""></span>
+    <span class="car-icon" aria-hidden="true"><i class="fa-solid fa-car"></i></span>
     <div><h3>Crazy Deal</h3><div class="chips"><span>Manual</span><span>Matic</span></div></div>
     <span class="ticket-ornament" aria-hidden="true"><img src="promo/nataru-ornament.svg" width="96" height="74" alt=""></span>
   </div>
@@ -190,7 +202,7 @@
 <div class="ticket-summary">
   <div class="recommend-label">Rekomendasi Kami</div>
   <div class="plan-heading">
-    <span class="car-icon" aria-hidden="true"><img src="promo/nataru-car.svg" width="22" height="22" alt=""></span>
+    <span class="car-icon" aria-hidden="true"><i class="fa-solid fa-car"></i></span>
     <div><h3>Nataru Package</h3><div class="chips"><span>Manual</span><span>Matic</span></div></div>
     <span class="ticket-ornament" aria-hidden="true"><img src="promo/nataru-ornament.svg" width="96" height="74" alt=""></span>
   </div>
@@ -230,7 +242,7 @@
           </div>
           <div class="mt-9 grid gap-4 md:grid-cols-3">
             <article class="feature-card">
-              <span class="feature-icon">▣</span>
+              <span class="feature-icon" aria-hidden="true"><i class="fa-solid fa-car"></i></span>
               <div>
                 <h3>Kenali Kendaraan</h3>
                 <p>
@@ -266,7 +278,7 @@
           </div>
           <div class="facilities-grid">
             <article class="feature-card facility-card">
-              <span class="feature-icon" aria-hidden="true"><svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#car"></use></svg></span>
+              <span class="feature-icon" aria-hidden="true"><i class="fa-solid fa-car"></i></span>
               <div>
                 <h4>Mobil Bersih &amp; Full AC</h4>
                 <p>Mobil bersih, wangi, dan ber-AC untuk kenyamanan selama latihan.</p>
@@ -308,7 +320,7 @@
               </div>
             </article>
             <article class="feature-card facility-card">
-              <span class="feature-icon" aria-hidden="true"><svg class="site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons.svg#repair"></use></svg></span>
+              <span class="feature-icon" aria-hidden="true"><i class="fa-solid fa-car"></i></span>
               <div>
                 <h4>Bonus Materi &amp; Konsultasi</h4>
                 <p>Materi perawatan dan perbaikan ringan, serta konsultasi berkesinambungan.</p>
@@ -531,7 +543,7 @@
             </article>
             <i>→</i>
             <article class="step-card">
-              <b>4</b><span>◉</span>
+              <b>4</b><span aria-hidden="true"><i class="fa-solid fa-car"></i></span>
               <h3>Mulai Latihan</h3>
               <p>Ikuti sesi latihan bersama instruktur berpengalaman</p>
             </article>

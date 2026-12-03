@@ -94,7 +94,7 @@ test('build only publishes explicit public assets and static HTML', async t=>{
   const html=await readFile(join(root,'dist/index.html'),'utf8');
   assert.match(html,/Rp\. 1\.150\.000/); assert.match(html,/data-icon="close"/); assert.match(html,/wa\.me/);
   assert.match(html,/nataru-promo[\s\S]+<h3>Crazy Deal<\/h3>[\s\S]+8× pertemuan[\s\S]+<h3>Nataru Package<\/h3>[\s\S]+Rp\. 2\.200\.000[\s\S]+10× pertemuan[\s\S]+Termasuk pembuatan SIM A/);
-  assert.equal([...html.matchAll(/src="promo\/nataru-car\.svg"/g)].length, 2);
+  assert.equal([...html.matchAll(/class="car-icon" aria-hidden="true"><i class="fa-solid fa-car"><\/i>/g)].length, 2);
   assert.equal([...html.matchAll(/src="promo\/nataru-ornament\.svg"/g)].length, 2);
   assert.match(html, /<p class="seasonal-date">1–31 Desember 2026<\/p>/);
   assert.match(html, /<p class="ticket-duration">8× pertemuan latihan<\/p>\s*<\/div>\s*<\/div>\s*<div class="ticket-details">\s*<ul>/);
@@ -127,7 +127,7 @@ test('website root and dashboard paths stay separate; old website links redirect
   await mkdir(join(root,'tools'));
   await writeFile(join(root,'tools/promo-content.mjs'),await readFile(join(ROOT,'tools/promo-content.mjs')));
   for(const name of ['tailwind.generated.css','style.css','script.js']) await writeFile(join(root,name),await readFile(join(ROOT,name)));
-  const background = 'promo/background-natal-tahun-baru.svg';
+  const background = 'bgpromo.png';
   const hero = 'assets/hero-900.webp';
   for(const name of [background,hero,'assets/icons.svg','assets/brand-logo.webp']) {
     await mkdir(dirname(join(root,name)), { recursive: true });
@@ -148,7 +148,7 @@ test('website root and dashboard paths stay separate; old website links redirect
   for(const path of ['/style.css','/script.js','/assets/brand-logo.webp','/dashboard/dashboard.js','/dashboard/dashboard.css','/dashboard/promo-content.mjs']) assert.equal((await fetch(url+path)).status,200);
   const image = await fetch(`${url}/${background}`);
   assert.equal(image.status,200);
-  assert.equal(image.headers.get('content-type'),'image/svg+xml');
+  assert.equal(image.headers.get('content-type'),'image/png');
   const webp = await fetch(`${url}/${hero}`);
   assert.equal(webp.status,200);
   assert.equal(webp.headers.get('content-type'),'image/webp');

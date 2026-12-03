@@ -1,6 +1,7 @@
 // Reference layout kept separate from dashboard copy and validation rules.
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon = (name, cls = '') => `<img class="${cls}" src="${name === 'whatsapp' ? 'assets/whatsapp.webp' : `oke-icon-${name}.svg`}" alt="">`;
+const carIcon = '<span class="car-icon" aria-hidden="true"><i class="fa-solid fa-car"></i></span>';
 export function referenceCard(p, href, seasonal) {
   const name = p.name === 'OK Deal' ? 'Oke Deal' : p.name;
   const title = p.duration === 10 && p.unit === 'jam' && p.simIncluded ? '10 Jam Kursus + SIM A' : p.title;
@@ -20,7 +21,7 @@ export function referenceCard(p, href, seasonal) {
   if (seasonal) return `${start}
 <div class="ticket-summary">${p.featured ? '\n  <div class="recommend-label">Rekomendasi Kami</div>' : ''}
   <div class="plan-heading">
-    <span class="car-icon" aria-hidden="true"><img src="promo/nataru-car.svg" width="22" height="22" alt=""></span>
+    ${carIcon}
     <div><h3>${escape(name)}</h3>${chips}</div>
     <span class="ticket-ornament" aria-hidden="true"><img src="promo/nataru-ornament.svg" width="96" height="74" alt=""></span>
   </div>
@@ -38,7 +39,7 @@ export function referenceCard(p, href, seasonal) {
   return `${start}
 ${recommendation}
 <div class="ticket-content"><span class="badge">${escape(name.toLocaleUpperCase('id-ID'))}</span>
-<div class="plan-heading">${icon('car', 'car-icon')}<div><h3>${escape(title)}</h3>${chips}</div></div>
+<div class="plan-heading">${carIcon}<div><h3>${escape(title)}</h3>${chips}</div></div>
 <div class="separator"></div><p class="price">Rp${price}</p>
 ${list}
 ${action}

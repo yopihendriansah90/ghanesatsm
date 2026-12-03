@@ -176,6 +176,12 @@ document.querySelectorAll("a[href*='wa.me']").forEach((link) => {
 });
 
 const siteIcon = (name) => {
+  if (name === 'car') {
+    const icon = document.createElement('i');
+    icon.className = 'fa-solid fa-car';
+    icon.setAttribute('aria-hidden', 'true');
+    return icon;
+  }
   const namespace = 'http://www.w3.org/2000/svg';
   const icon = document.createElementNS(namespace, 'svg');
   icon.setAttribute('class', 'site-icon');
@@ -192,7 +198,6 @@ const setIcons = (selector, names) => document.querySelectorAll(selector).forEac
   element.textContent = '';
   element.append(siteIcon(names[index % names.length]));
 });
-setIcons('.info-icon', ['car', 'pin', 'chat']);
 setIcons('.program-icon', ['car']);
 setIcons('.feature-card:not(.facility-card) .feature-icon', ['car', 'trending', 'shield']);
 setIcons('.contact-icon', ['pin', 'chat']);
