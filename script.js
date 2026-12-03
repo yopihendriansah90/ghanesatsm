@@ -163,7 +163,7 @@ window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
 });
 
 document.querySelectorAll("a[href*='wa.me']").forEach((link) => {
-  if (link.classList.contains('whatsapp-float') || link.querySelector('.whatsapp-icon')) return;
+  if (link.classList.contains('whatsapp-float') || link.querySelector('.whatsapp-icon, .fa-brands.fa-whatsapp')) return;
   link.childNodes.forEach((node) => {
     if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.replace(/^[◉◌●]\s*/, '');
   });
@@ -475,7 +475,7 @@ const revealTargets = [
   ['.hero .max-w-xl', 'reveal reveal-left'],
   ['.hero .shadow-soft', 'reveal reveal-right'],
   ['.section-heading', 'reveal'],
-  ['.oke-section .oke-hero > *', 'reveal reveal-up'],
+  ['.oke-section .oke-hero > :not(.promo-motion-toggle)', 'reveal reveal-up'],
   ['.oke-section:not(.nataru-promo) .plan', 'reveal reveal-up'],
   ['.oke-section .footnote', 'reveal'],
   ['.program-card', 'reveal reveal-up stagger-item'],
@@ -542,6 +542,40 @@ if ('IntersectionObserver' in window) {
     promoPlans.querySelectorAll('.recommended .ticket-ornament').forEach((ornament) => revealObserver.observe(ornament));
     promoColumns.addEventListener('change', observePromoCards);
     observePromoCards();
+
+    const motionToggle = promoPlans.closest('.nataru-promo').querySelector('.promo-motion-toggle');
+    if (motionToggle) {
+      const recommendations = promoCards.filter((card) => card.classList.contains('recommended'));
+      const visibleRecommendations = new Set();
+      let motionPaused = false;
+
+      const syncPromoMotion = () => {
+        motionToggle.hidden = reducePromoMotion.matches;
+        motionToggle.textContent = motionPaused ? 'Lanjutkan animasi' : 'Jeda animasi';
+        const canAnimate = !motionPaused && !document.hidden && !reducePromoMotion.matches;
+        recommendations.forEach((card) => {
+          card.classList.toggle('is-wobbling', canAnimate && visibleRecommendations.has(card));
+        });
+      };
+
+      const motionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const card = entry.target.closest('.plan');
+          if (entry.intersectionRatio >= .5) visibleRecommendations.add(card);
+          else visibleRecommendations.delete(card);
+        });
+        syncPromoMotion();
+      }, { threshold: .5, rootMargin: '-78px 0px 0px' });
+
+      recommendations.forEach((card) => motionObserver.observe(card.querySelector('.ticket-summary')));
+      motionToggle.addEventListener('click', () => {
+        motionPaused = !motionPaused;
+        syncPromoMotion();
+      });
+      document.addEventListener('visibilitychange', syncPromoMotion);
+      reducePromoMotion.addEventListener('change', syncPromoMotion);
+      syncPromoMotion();
+    }
   }
 } else revealItems.forEach((element) => element.classList.add('is-visible'));
 

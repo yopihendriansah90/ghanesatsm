@@ -8,7 +8,7 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const PUBLIC_FILES = [
   'index.html', 'tailwind.generated.css', 'style.css', 'oke-deal.css', 'regular-packages.css', 'script.js',
   'assets/favicon.png', 'assets/brand-logo.webp', 'assets/instagram.webp', 'assets/whatsapp.webp', 'background.png',
-  'assets/hero-900.webp', 'assets/hero-1600.webp', 'assets/icons.svg',
+  'assets/hero-900.webp', 'assets/hero-1600.webp', 'assets/hero-mobile.webp', 'assets/promo-mobile.webp', 'assets/icons.svg',
   'assets/package-registration.svg', 'assets/package-people.svg', 'assets/package-steering.svg',
   'assets/package-license.svg', 'assets/package-person.svg', 'assets/package-shield.svg', 'assets/package-calendar.svg',
   'assets/package-gear.svg', 'assets/package-check.svg', 'assets/package-schedule.svg', 'assets/package-whatsapp.svg',

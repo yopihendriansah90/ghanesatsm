@@ -1,7 +1,8 @@
 // Reference layout kept separate from dashboard copy and validation rules.
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icon = (name, cls = '') => `<img class="${cls}" src="${name === 'whatsapp' ? 'assets/whatsapp.webp' : `oke-icon-${name}.svg`}" alt="">`;
+const icon = name => `<img class="" src="oke-icon-${name}.svg" alt="">`;
 const carIcon = '<span class="car-icon" aria-hidden="true"><i class="fa-solid fa-car"></i></span>';
+const whatsappIcon = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
 export function referenceCard(p, href, seasonal) {
   const name = p.name === 'OK Deal' ? 'Oke Deal' : p.name;
   const title = p.duration === 10 && p.unit === 'jam' && p.simIncluded ? '10 Jam Kursus + SIM A' : p.title;
@@ -17,7 +18,7 @@ export function referenceCard(p, href, seasonal) {
   const chips = `<div class="chips">${p.transmissions.map(t => `<span>${t === 'manual' ? 'Manual' : 'Matic'}</span>`).join('')}</div>`;
   const price = new Intl.NumberFormat('id-ID').format(p.price);
   const list = `<ul>${benefits.map(b => `<li${b === sim && !p.simIncluded ? ' class="excluded" data-icon="close"' : ''}>${escape(b)}</li>`).join('')}</ul>`;
-  const action = `<a class="cta" href="${escape(href)}">${icon('whatsapp', 'whatsapp-icon')}<span>Tanya ${escape(name)}</span></a>`;
+  const action = `<a class="cta" href="${escape(href)}">${whatsappIcon}<span>Tanya ${escape(name)}</span></a>`;
   if (seasonal) return `${start}
 <div class="ticket-summary">${p.featured ? '\n  <div class="recommend-label">Rekomendasi Kami</div>' : ''}
   <div class="plan-heading">
@@ -33,7 +34,7 @@ export function referenceCard(p, href, seasonal) {
 </div>
 <div class="ticket-details">
   ${list}
-  <a class="cta" href="${escape(href)}"><img class="whatsapp-icon" src="oke-icon-whatsapp.svg" alt=""><span>Daftar Sekarang</span></a>
+  <a class="cta" href="${escape(href)}">${whatsappIcon}<span>Daftar Sekarang</span></a>
 </div></article>`;
 
   return `${start}
@@ -52,7 +53,7 @@ export function referenceSection(d, cards, seasonal) {
     : `${new Intl.DateTimeFormat('id-ID', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(d.startDate))} – ${new Intl.DateTimeFormat('id-ID', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(d.endDate))}`;
   const heading = seasonal
     ? `<h2 class="seasonal-heading">Promo Natal &amp; Tahun Baru</h2>
-<p class="seasonal-date">${escape(date)}</p>`
+<p class="seasonal-date">${escape(date)}</p>${d.packages.some(p => p.featured) ? '\n<button class="promo-motion-toggle" type="button" hidden>Jeda animasi</button>' : ''}`
     : `<h1>${escape((d.packages.find(p => p.featured)?.name || 'Oke Deal').toLocaleUpperCase('id-ID'))}</h1><h2>${escape(month)} saatnya <span>pegang setir.</span></h2>
 <p class="intro">Pilihan kursus manual &amp; matic dengan biaya pendaftaran<br class="desktop-break"> sudah termasuk.</p>
 <p class="date">${icon('calendar')}<strong>${escape(date)}</strong></p>`;

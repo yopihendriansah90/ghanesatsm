@@ -63,7 +63,7 @@
   gap: .9cqw;
   font-size: clamp(12px, 1.1cqw, 16px);
 }
-.oke-section .cta img { width: 1.75cqw; height: 1.75cqw; }
+.oke-section .cta .fa-whatsapp { flex: none; font-size: clamp(20px, 1.75cqw, 30px); }
 .oke-section .cta .arrow { width: 1.5cqw; }
 .oke-section .plan { min-height: 30cqw; }
 .oke-section .editable-view { min-height: 61.5cqw; }
@@ -102,7 +102,6 @@
   .oke-section li:before { width: 18px; height: 18px; }
   .oke-section ul { gap: 10px; margin-bottom: 18px; }
   .oke-section .cta { min-height: 46px; padding: 10px 14px; font-size: 13px; gap: 10px; border-radius: 10px; }
-  .oke-section .cta img { width: 21px; height: 21px; }
   .oke-section .cta .arrow { width: 19px; }
 }
 
@@ -141,6 +140,23 @@
   font: 700 clamp(16px, 1.9cqw, 31px) Georgia, 'Times New Roman', serif;
   letter-spacing: .02em;
 }
+
+.nataru-promo .promo-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 10px;
+  padding-inline: 14px;
+  border: 1px solid #a1b9d9;
+  border-radius: 999px;
+  background: #042655;
+  color: #fff9e9;
+  font: 600 .875rem/1.2 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.nataru-promo .promo-motion-toggle:hover { background: #133c70; }
 
 .nataru-promo .plan {
   --ticket-edge: #cbd8e7;
@@ -264,6 +280,21 @@
   .nataru-promo .plan.animate__fadeInLeft { animation-name: nataru-fade-in-left; }
   .nataru-promo .plan.animate__fadeInRight { animation-name: nataru-fade-in-right; }
 
+  .nataru-promo .recommended.nataru-entered.is-wobbling:not(:focus-within, :active) {
+    animation: nataru-ticket-wobble 6s ease-in-out .8s infinite;
+  }
+
+  @media (hover: hover) {
+    .nataru-promo .recommended.nataru-entered.is-wobbling:hover { animation: none; }
+  }
+
+  @keyframes nataru-ticket-wobble {
+    0%, 8%, 100% { rotate: 0deg; }
+    2% { rotate: -1deg; }
+    4% { rotate: 1deg; }
+    6% { rotate: -.45deg; }
+  }
+
   .nataru-promo .recommended.nataru-entered .ticket-ornament.is-visible::after {
     content: '';
     position: absolute;
@@ -336,7 +367,6 @@
   background: transparent;
 }
 .nataru-promo .recommended .cta { border-color: #efbb4d; background: #ffd06c; }
-.nataru-promo .cta img { width: clamp(20px, 1.75cqw, 30px); height: auto; }
 
 @media (min-width: 641px) {
   .nataru-promo .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
@@ -350,13 +380,14 @@
 
 @media (max-width: 640px) {
   .nataru-promo .editable-view {
+    --promo-background: url('assets/promo-mobile.webp');
     min-height: 0;
-    padding: calc(63cqw + 24px) 20px 28px;
+    padding: 66.67cqw 20px 28px;
     background-image:
-      linear-gradient(to bottom, transparent 89%, #042655),
+      linear-gradient(to bottom, transparent 76%, #042655),
       var(--promo-background);
     background-size: 100% 66.67cqw;
-    background-position: center 24px;
+    background-position: center top;
   }
 
   .nataru-promo .oke-hero { max-width: none; margin-inline-start: 0; }

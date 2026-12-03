@@ -98,7 +98,7 @@ test('build only publishes explicit public assets and static HTML', async t=>{
   assert.equal([...html.matchAll(/src="promo\/nataru-ornament\.svg"/g)].length, 2);
   assert.match(html, /<p class="seasonal-date">1–31 Desember 2026<\/p>/);
   assert.match(html, /<p class="ticket-duration">8× pertemuan latihan<\/p>\s*<\/div>\s*<\/div>\s*<div class="ticket-details">\s*<ul>/);
-  assert.equal([...html.matchAll(/src="oke-icon-whatsapp\.svg" alt=""><span>Daftar Sekarang<\/span>/g)].length, 2);
+  assert.equal([...html.matchAll(/<i class="fa-brands fa-whatsapp" aria-hidden="true"><\/i><span>Daftar Sekarang<\/span>/g)].length, 2);
   const messages = [...html.matchAll(/wa\.me\/\d+\?text=([^"]+)/g)].map(match => decodeURIComponent(match[1]));
   assert.ok(messages.some(message => message.includes('promo Nataru Package periode Desember 2026: 10 pertemuan')));
 });
